@@ -1,9 +1,24 @@
 ---
-import "../styles/global.css"
+import "../styles/global.css";
+
+interface Props {
+  subtitle?: string;
+}
+
+const { subtitle } = Astro.props;
 ---
 
-<header class="bg-ctp-surface0">
-  <div>
-    <h1 class="text-ctp-text">GeoLizer</h1>
+<header
+  class="sticky top-0 flex flex-wrap items-center justify-between
+  gap-4 border-b border-ctp-surface0 bg-ctp-mantle px-6 py-3.5 backdrop-blur-md"
+>
+  <div class="flex items-baseline gap-3">
+    <h1 class="text-lg font-bold tracking-tight text-ctp-mauve font-display">
+      GeoLizer
+    </h1>
+    {subtitle && (
+      <span class="hidden text-sm text-ctp-subtext0 sm:inline">{subtitle}</span>
+    )}
   </div>
+  <slot />
 </header>
