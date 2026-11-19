@@ -1,0 +1,26 @@
+---
+// page to test deserialization
+---
+<input id="json-input" type="file" accept=".json" />
+<p id="status"></p>
+
+<script>
+  import { parseGuessesJson } from "../engine/parser";
+
+  const input = document.querySelector<HTMLInputElement>("#json-input");
+  const status = document.querySelector<HTMLParagraphElement>("#status");
+
+  input?.addEventListener("change", async () => {
+    const file = input.files?.[0];
+    if (!file) return;
+
+    try {
+      const { rounds, skippedCount } = parseGuessesJson(await file.text());
+      if (status) {
+        status.textContent = `Caricati ${rounds.length} round (scartati: ${skippedCount})`;
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  });
+</script>
