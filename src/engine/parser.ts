@@ -62,7 +62,7 @@ export function parseGuessesJson(jsonText: string): ParseResult {
   const parsed: unknown = JSON.parse(jsonText);
 
   if (!Array.isArray(parsed)) {
-    throw new Error("Il file JSON deve contenere un array di round.");
+    throw new Error("JSON file must contain an array of rounds");
   }
 
   const validRaw: RawRound[] = [];
