@@ -1,2 +1,8 @@
 @import "tailwindcss";
 @import "@catppuccin/tailwindcss/mocha.css";
+
+@theme inline {
+  --font-sans: var(--font-atkinson), sans-serif;
+  --font-display: var(--font-heading), sans-serif;
+  --font-mono: var(--font-mono-custom), monospace;
+}
