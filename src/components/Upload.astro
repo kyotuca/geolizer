@@ -65,9 +65,40 @@
         </button>
     </div>
     <p
-        id="uploadError"
+        id="uploadStatus"
         class="text-ctp-red mt-5 font-semibold font-sans text-xl"
     ></p>
 </div>
 
-<script></script>
+<script>
+    import { parseGuessesJson } from "../engine/parser";
+
+    let uploadButton = document.getElementById("fileButton");
+    let fileInput = document.getElementById("fileInput");
+    const status = document.getElementById("uploadStatus")!;
+    uploadButton?.addEventListener("click", () => {
+        fileInput?.click();
+    });
+
+    fileInput?.addEventListener("change", async () => {
+        const file = (fileInput as HTMLInputElement).files?.[0];
+        if (!file) return;
+
+        try {
+            const { rounds, skippedCount } = parseGuessesJson(
+                await file.text(),
+            );
+            if (status) {
+                status.classList.remove("text-ctp-red");
+                status.classList.add("text-ctp-green");
+                status.textContent = `Uploaded ${rounds.length} round (skipped: ${skippedCount})`;
+            }
+        } catch (err) {
+            console.error(err);
+            status.classList.add("text-ctp-red");
+            status.classList.remove("text-ctp-green");
+            status.textContent = `${err}`;
+        }
+    });
+    fileInput?.addEventListener("click", () => {});
+</script>
