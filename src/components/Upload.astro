@@ -66,39 +66,51 @@
     </div>
     <p
         id="uploadStatus"
-        class="text-ctp-red mt-5 font-semibold font-sans text-xl"
+        data-state="idle"
+        class="text-ctp-red mt-5 font-semibold font-sans text-xl
+        data-[state=ok]:text-ctp-green data-[state=error]:text-ctp-red data-[state=idle]:hidden"
     ></p>
 </div>
 
 <script>
     import { parseGuessesJson } from "../engine/parser";
 
-    let uploadButton = document.getElementById("fileButton");
-    let fileInput = document.getElementById("fileInput");
-    const status = document.getElementById("uploadStatus")!;
-    uploadButton?.addEventListener("click", () => {
-        fileInput?.click();
-    });
+    const uploadButton = document.getElementById("fileButton");
+    const fileInput = document.getElementById("fileInput");
+    const status = document.getElementById("uploadStatus");
 
-    fileInput?.addEventListener("change", async () => {
-        const file = (fileInput as HTMLInputElement).files?.[0];
-        if (!file) return;
+    if (
+        !(uploadButton instanceof HTMLElement) ||
+        !(fileInput instanceof HTMLInputElement) ||
+        !(status instanceof HTMLElement)
+    ) {
+        throw new Error("Missing data");
+    }
+
+    const handleFile = async () => {
+        const files = fileInput.files;
+        if (!(files instanceof FileList) || files.length === 0) return;
+        const file = files[0];
+        if (!(file instanceof File)) return;
 
         try {
             const { rounds, skippedCount } = parseGuessesJson(
                 await file.text(),
             );
-            if (status) {
-                status.classList.remove("text-ctp-red");
-                status.classList.add("text-ctp-green");
-                status.textContent = `Uploaded ${rounds.length} round (skipped: ${skippedCount})`;
-            }
+            status.dataset.state = "ok";
+            status.textContent = "File loaded correctly";
         } catch (err) {
             console.error(err);
-            status.classList.add("text-ctp-red");
-            status.classList.remove("text-ctp-green");
+            status.dataset.state = "error";
             status.textContent = `${err}`;
+        } finally {
+            fileInput.value = "";
         }
+    };
+
+    uploadButton.addEventListener("click", () => {
+        fileInput.click();
     });
-    fileInput?.addEventListener("click", () => {});
+
+    fileInput.addEventListener("change", () => handleFile());
 </script>
