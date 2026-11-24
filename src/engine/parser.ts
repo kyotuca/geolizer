@@ -1,5 +1,6 @@
 import type { EnrichedRound, ParseResult, RawRound } from "../types/geoguessr";
-import { bearingDeg, bearingToSector, decodeMoveMode, haversineKm } from "./geo";
+import { bearingDeg, bearingToSector, decodeMoveMode, haversineKm, countryToContinent } from "./geo";
+import { detectMonoCountryMaps, assignSessions } from "./sessions";
 
 const isFiniteNumber = (v: unknown): v is number =>
   typeof v === "number" && Number.isFinite(v);
@@ -28,35 +29,6 @@ export function isRawRound(value: unknown): value is RawRound {
   );
 }
 
-/** Rileva le mappe in cui >90% dei round cade nella stessa nazione (es. mappe training BR/JP) */
-function detectMonoCountryMaps(rounds: readonly RawRound[]): Set<string> {
-  const byMap = new Map<string, Map<string, number>>();
-
-  for (const r of rounds) {
-    if (!r.roundCountryCode) continue;
-    let counts = byMap.get(r.mapSlug);
-    if (!counts) {
-      counts = new Map();
-      byMap.set(r.mapSlug, counts);
-    }
-    const cc = r.roundCountryCode.toLowerCase();
-    counts.set(cc, (counts.get(cc) ?? 0) + 1);
-  }
-
-  const monoMaps = new Set<string>();
-  for (const [slug, counts] of byMap) {
-    let total = 0;
-    let max = 0;
-    for (const n of counts.values()) {
-      total += n;
-      if (n > max) max = n;
-    }
-    if (total >= 10 && max / total >= 0.9) {
-      monoMaps.add(slug);
-    }
-  }
-  return monoMaps;
-}
 
 export function parseGuessesJson(jsonText: string): ParseResult {
   const parsed: unknown = JSON.parse(jsonText);
@@ -78,8 +50,8 @@ export function parseGuessesJson(jsonText: string): ParseResult {
 
   const monoCountryMaps = detectMonoCountryMaps(validRaw);
 
-  const rounds: EnrichedRound[] = validRaw
-    .map((r): EnrichedRound => {
+  const rounds: EnrichedRound[] = assignSessions(validRaw
+    .map((r) => {
       const roundCC = r.roundCountryCode?.toLowerCase() ?? null;
       const guessCC = r.guessCountryCode?.toLowerCase() ?? null;
       const isTimeout = r.guessLat === 0 && r.guessLng === 0 && r.roundScore === 0;
@@ -106,9 +78,10 @@ export function parseGuessesJson(jsonText: string): ParseResult {
         isFiveK: r.roundScore === 5000,
         isTimeout,
         isMonoCountryMap: monoCountryMaps.has(r.mapSlug),
+        continent: countryToContinent(roundCC),
       };
     })
-    .sort((a, b) => a.timestampMs - b.timestampMs);
+    .sort((a, b) => a.timestampMs - b.timestampMs));
 
   return { rounds, skippedCount, monoCountryMaps };
 }
