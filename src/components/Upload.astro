@@ -87,12 +87,10 @@
         throw new Error("Missing data");
     }
 
-    const handleFile = async () => {
-        const files = fileInput.files;
-        if (!(files instanceof FileList) || files.length === 0) return;
-        const file = files[0];
-        if (!(file instanceof File)) return;
+    const files = fileInput.files;
+    if (!(files instanceof FileList) || files.length === 0) return;
 
+    const handleFile = async (file: File) => {
         try {
             const { rounds, skippedCount } = parseGuessesJson(
                 await file.text(),
@@ -108,9 +106,5 @@
         }
     };
 
-    uploadButton.addEventListener("click", () => {
-        fileInput.click();
-    });
-
-    fileInput.addEventListener("change", () => handleFile());
+    fileInput.addEventListener("change", () => handleFile(files[0]));
 </script>
