@@ -10,7 +10,11 @@
 
 <div
     id="dropzone"
-    class="rounded-3xl bg-ctp-crust border-2 border-dashed border-ctp-overlay0 hover:border-ctp-mauve p-8 sm:p-14 text-center transition-all shadow-2xl shadow-ctp-crust/60"
+    data-dragging="false"
+    class="rounded-3xl bg-ctp-crust border-2 border-dashed border-ctp-overlay0
+        hover:border-ctp-mauve p-8 sm:p-14 text-center
+        transition-all shadow-2xl shadow-ctp-crust/60
+        data-[dragging=true]:border-ctp-blue data-[dragging=true]:bg-ctp-surface1 data-[dragging=true]:animate-pulse"
 >
     <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-ctp-surface0 border border-ctp-surface1 flex items-center justify-center text-[#cba6f7] shadow-inner">
         <svg
@@ -78,17 +82,16 @@
     const uploadButton = document.getElementById("fileButton");
     const fileInput = document.getElementById("fileInput");
     const status = document.getElementById("uploadStatus");
+    const dropzone = document.getElementById("dropzone");
 
     if (
         !(uploadButton instanceof HTMLElement) ||
         !(fileInput instanceof HTMLInputElement) ||
-        !(status instanceof HTMLElement)
+        !(status instanceof HTMLElement) ||
+        !(dropzone instanceof HTMLElement)
     ) {
         throw new Error("Missing data");
     }
-
-    const files = fileInput.files;
-    if (!(files instanceof FileList) || files.length === 0) return;
 
     const handleFile = async (file: File) => {
         try {
@@ -106,5 +109,43 @@
         }
     };
 
-    fileInput.addEventListener("change", () => handleFile(files[0]));
+    let dragDepth = 0;
+
+    window.addEventListener("dragover", (e) => {
+        e.preventDefault();
+    });
+    window.addEventListener("drop", (e) => {
+        e.preventDefault();
+    });
+
+    dropzone.addEventListener("dragenter", (e) => {
+        e.preventDefault();
+        dragDepth += 1;
+        dropzone.dataset.dragging = "true";
+    });
+    dropzone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+    });
+    dropzone.addEventListener("dragleave", (e) => {
+        e.preventDefault();
+        dragDepth = Math.max(0, dragDepth - 1);
+        if (dragDepth === 0) dropzone.dataset.dragging = "false";
+    });
+    dropzone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dragDepth = 0;
+        dropzone.dataset.dragging = "false";
+        const file = e.dataTransfer?.files?.[0];
+        if (file instanceof File) {
+            handleFile(file);
+        }
+    });
+    fileInput.addEventListener("change", () => {
+        const files = fileInput.files;
+        if (!(files instanceof FileList) || files.length === 0) return;
+        handleFile(files[0]);
+    });
+    uploadButton.addEventListener("click", () => {
+        fileInput.click();
+    });
 </script>
