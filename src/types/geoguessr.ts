@@ -46,10 +46,49 @@ export interface EnrichedRound extends RawRound {
   isFiveK: boolean;
   isTimeout: boolean;
   isMonoCountryMap: boolean;
+  continent: Continent;
+  sessionId: number;
+  roundInSession: number;
 }
 
 export interface ParseResult {
   rounds: EnrichedRound[];
   skippedCount: number;
   monoCountryMaps: ReadonlySet<string>;
+}
+
+export type Continent = "Europe" | "Asia" | "North America" | "South America" | "Africa" | "Oceania" | "Antarctica" | "Other";
+
+export interface FilterState {
+  dateFrom: string | null;
+  dateTo: string | null;
+  moveModes: ReadonlySet<MoveMode>;
+  gameTypes: ReadonlySet<GameType>;
+  mapSlug: string | null;
+  excludeMonoCountryMaps: boolean;
+}
+
+export interface KpiMetrics {
+  // rounds and games
+  totalRounds: number;
+  filteredRounds: number;
+  filteredPctg: number;
+  gamesCount: number;
+  // scoring
+  avgScore: number | null;
+  medianScore: number | null;
+  //nations
+  countryAccuracyPctg: number | null;
+  maxCountryStreak: number;
+  //distances
+  medianDistanceKm: number | null;
+  distanceP10Km: number | null;
+  distanceP90Km: number | null;
+  // 5k
+  fiveKCount: number;
+  nearFiveKCount: number;
+  // blunders and consistency
+  blunderCount: number;
+  blunderRatePctg: number | null;
+  scoreIqr: number | null;
 }
