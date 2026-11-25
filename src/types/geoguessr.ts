@@ -32,6 +32,7 @@ export interface RawRound {
   finishedAt: string;
   gameType: GameType;
   mapSlug: string;
+  mapName?: string | null;
   movementRestrictions: number;
 }
 
@@ -49,6 +50,7 @@ export interface EnrichedRound extends RawRound {
   continent: Continent;
   sessionId: number;
   roundInSession: number;
+  mapName: string
 }
 
 export interface ParseResult {
@@ -94,3 +96,5 @@ export interface KpiMetrics {
   blunderRatePctg: number | null;
   scoreIqr: number | null;
 }
+
+export type TabId = "distributions" | "habits" | "countries" | "map"

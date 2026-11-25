@@ -25,7 +25,8 @@ export function isRawRound(value: unknown): value is RawRound {
     typeof r.gameId === "string" &&
     typeof r.finishedAt === "string" &&
     typeof r.gameType === "string" &&
-    typeof r.mapSlug === "string"
+    typeof r.mapSlug === "string" &&
+    (r.mapName === undefined || isNullableString(r.mapName))
   );
 }
 
@@ -56,6 +57,7 @@ export function parseGuessesJson(jsonText: string): ParseResult {
       const guessCC = r.guessCountryCode?.toLowerCase() ?? null;
       const isTimeout = r.guessLat === 0 && r.guessLng === 0 && r.roundScore === 0;
       const timestampMs = Date.parse(r.finishedAt);
+      const trimmed = r.mapName?.trim();
 
       const dist = isTimeout
         ? 0
@@ -78,6 +80,7 @@ export function parseGuessesJson(jsonText: string): ParseResult {
         isFiveK: r.roundScore === 5000,
         isTimeout,
         isMonoCountryMap: monoCountryMaps.has(r.mapSlug),
+        mapName: trimmed ? trimmed : r.mapSlug,
         continent: countryToContinent(roundCC),
       };
     })

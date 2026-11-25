@@ -11,7 +11,8 @@
     "finishedAt": "2026-06-01T18:00:00.0000000Z",
     "gameType": "DailyChallenge",
     "mapSlug": "world",
-    "movementRestrictions": 0
+    "movementRestrictions": 0,
+    "mapName": "World"
   },
   {
     "guessLat": 18.581352,
@@ -25,7 +26,8 @@
     "finishedAt": "2026-06-01T18:00:00.0000000Z",
     "gameType": "DailyChallenge",
     "mapSlug": "world",
-    "movementRestrictions": 0
+    "movementRestrictions": 0,
+    "mapName": "World"
   },
   {
     "guessLat": 49.187532,
@@ -39,7 +41,8 @@
     "finishedAt": "2026-06-01T18:00:00.0000000Z",
     "gameType": "DailyChallenge",
     "mapSlug": "world",
-    "movementRestrictions": 0
+    "movementRestrictions": 0,
+    "mapName": "World"
   },
   {
     "guessLat": 38.918508,
@@ -53,7 +56,8 @@
     "finishedAt": "2026-06-01T18:00:00.0000000Z",
     "gameType": "DailyChallenge",
     "mapSlug": "world",
-    "movementRestrictions": 0
+    "movementRestrictions": 0,
+    "mapName": "World"
   },
   {
     "guessLat": 49.751314,
@@ -67,7 +71,8 @@
     "finishedAt": "2026-06-01T18:00:00.0000000Z",
     "gameType": "DailyChallenge",
     "mapSlug": "world",
-    "movementRestrictions": 0
+    "movementRestrictions": 0,
+    "mapName": "World"
   },
   {
     "guessLat": -28.584107,
@@ -81,7 +86,8 @@
     "finishedAt": "2026-06-01T18:15:00.0000000Z",
     "gameType": "Classic",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 0
+    "movementRestrictions": 0,
+    "mapName": "A Community World"
   },
   {
     "guessLat": 3.554182,
@@ -95,7 +101,8 @@
     "finishedAt": "2026-06-01T18:15:00.0000000Z",
     "gameType": "Classic",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 0
+    "movementRestrictions": 0,
+    "mapName": "A Community World"
   },
   {
     "guessLat": 47.064433,
@@ -109,7 +116,8 @@
     "finishedAt": "2026-06-01T18:15:00.0000000Z",
     "gameType": "Classic",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 0
+    "movementRestrictions": 0,
+    "mapName": "A Community World"
   },
   {
     "guessLat": 51.509954,
@@ -123,7 +131,8 @@
     "finishedAt": "2026-06-01T18:15:00.0000000Z",
     "gameType": "Classic",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 0
+    "movementRestrictions": 0,
+    "mapName": "A Community World"
   },
   {
     "guessLat": 56.468516,
@@ -137,7 +146,8 @@
     "finishedAt": "2026-06-01T18:15:00.0000000Z",
     "gameType": "Classic",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 0
+    "movementRestrictions": 0,
+    "mapName": "A Community World"
   },
   {
     "guessLat": 46.393873,
@@ -151,7 +161,8 @@
     "finishedAt": "2026-06-01T18:30:00.0000000Z",
     "gameType": "Challenge",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 0
+    "movementRestrictions": 0,
+    "mapName": "A Community World"
   },
   {
     "guessLat": -39.884566,
@@ -165,7 +176,8 @@
     "finishedAt": "2026-06-01T18:30:00.0000000Z",
     "gameType": "Challenge",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 0
+    "movementRestrictions": 0,
+    "mapName": "A Community World"
   },
   {
     "guessLat": 45.654246,
@@ -179,7 +191,8 @@
     "finishedAt": "2026-06-01T18:30:00.0000000Z",
     "gameType": "Challenge",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 0
+    "movementRestrictions": 0,
+    "mapName": "A Community World"
   },
   {
     "guessLat": -7.764866,
@@ -193,7 +206,8 @@
     "finishedAt": "2026-06-01T18:30:00.0000000Z",
     "gameType": "Challenge",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 0
+    "movementRestrictions": 0,
+    "mapName": "A Community World"
   },
   {
     "guessLat": 9.009865,
@@ -207,7 +221,8 @@
     "finishedAt": "2026-06-01T18:30:00.0000000Z",
     "gameType": "Challenge",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 0
+    "movementRestrictions": 0,
+    "mapName": "A Community World"
   },
   {
     "guessLat": -0.678587,
@@ -221,7 +236,8 @@
     "finishedAt": "2026-06-04T20:00:00.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "World"
   },
   {
     "guessLat": -34.966856,
@@ -235,7 +251,8 @@
     "finishedAt": "2026-06-04T20:00:00.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "World"
   },
   {
     "guessLat": -16.96765,
@@ -249,7 +266,8 @@
     "finishedAt": "2026-06-04T20:00:00.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "World"
   },
   {
     "guessLat": 56.706812,
@@ -263,7 +281,8 @@
     "finishedAt": "2026-06-04T20:00:00.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "World"
   },
   {
     "guessLat": -3.072895,
@@ -277,7 +296,8 @@
     "finishedAt": "2026-06-04T20:00:00.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "World"
   },
   {
     "guessLat": -34.044736,
@@ -291,7 +311,8 @@
     "finishedAt": "2026-06-04T20:00:00.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "World"
   },
   {
     "guessLat": -35.718028,
@@ -305,7 +326,8 @@
     "finishedAt": "2026-06-04T20:18:00.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "World"
   },
   {
     "guessLat": 14.799765,
@@ -319,7 +341,8 @@
     "finishedAt": "2026-06-04T20:18:00.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "World"
   },
   {
     "guessLat": 48.475592,
@@ -333,7 +356,8 @@
     "finishedAt": "2026-06-04T20:18:00.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "World"
   },
   {
     "guessLat": -34.579772,
@@ -347,7 +371,8 @@
     "finishedAt": "2026-06-04T20:18:00.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "World"
   },
   {
     "guessLat": 25.419899,
@@ -361,7 +386,8 @@
     "finishedAt": "2026-06-04T20:18:00.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "World"
   },
   {
     "guessLat": 35.249824,
@@ -375,7 +401,8 @@
     "finishedAt": "2026-06-08T19:00:00.0000000Z",
     "gameType": "Classic",
     "mapSlug": "japan-practice",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "Japan Practice (Mono)"
   },
   {
     "guessLat": 49.839896,
@@ -389,7 +416,8 @@
     "finishedAt": "2026-06-08T19:00:00.0000000Z",
     "gameType": "Classic",
     "mapSlug": "japan-practice",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "Japan Practice (Mono)"
   },
   {
     "guessLat": -41.626463,
@@ -403,7 +431,8 @@
     "finishedAt": "2026-06-08T19:00:00.0000000Z",
     "gameType": "Classic",
     "mapSlug": "japan-practice",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "Japan Practice (Mono)"
   },
   {
     "guessLat": -1.74348,
@@ -417,7 +446,8 @@
     "finishedAt": "2026-06-08T19:00:00.0000000Z",
     "gameType": "Classic",
     "mapSlug": "japan-practice",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "Japan Practice (Mono)"
   },
   {
     "guessLat": 38.711197,
@@ -431,7 +461,8 @@
     "finishedAt": "2026-06-08T19:00:00.0000000Z",
     "gameType": "Classic",
     "mapSlug": "japan-practice",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "Japan Practice (Mono)"
   },
   {
     "guessLat": -11.173002,
@@ -445,7 +476,8 @@
     "finishedAt": "2026-06-08T19:12:00.0000000Z",
     "gameType": "Classic",
     "mapSlug": "japan-practice",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "Japan Practice (Mono)"
   },
   {
     "guessLat": 35.645449,
@@ -459,7 +491,8 @@
     "finishedAt": "2026-06-08T19:12:00.0000000Z",
     "gameType": "Classic",
     "mapSlug": "japan-practice",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "Japan Practice (Mono)"
   },
   {
     "guessLat": 39.666006,
@@ -473,7 +506,8 @@
     "finishedAt": "2026-06-08T19:12:00.0000000Z",
     "gameType": "Classic",
     "mapSlug": "japan-practice",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "Japan Practice (Mono)"
   },
   {
     "guessLat": 34.233607,
@@ -487,7 +521,8 @@
     "finishedAt": "2026-06-08T19:12:00.0000000Z",
     "gameType": "Classic",
     "mapSlug": "japan-practice",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "Japan Practice (Mono)"
   },
   {
     "guessLat": 50.05384,
@@ -501,7 +536,8 @@
     "finishedAt": "2026-06-08T19:12:00.0000000Z",
     "gameType": "Classic",
     "mapSlug": "japan-practice",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "Japan Practice (Mono)"
   },
   {
     "guessLat": 41.554183,
@@ -515,7 +551,8 @@
     "finishedAt": "2026-06-08T19:24:00.0000000Z",
     "gameType": "Classic",
     "mapSlug": "japan-practice",
-    "movementRestrictions": 7
+    "movementRestrictions": 7,
+    "mapName": "Japan Practice (Mono)"
   },
   {
     "guessLat": 38.846744,
@@ -529,7 +566,8 @@
     "finishedAt": "2026-06-08T19:24:00.0000000Z",
     "gameType": "Classic",
     "mapSlug": "japan-practice",
-    "movementRestrictions": 7
+    "movementRestrictions": 7,
+    "mapName": "Japan Practice (Mono)"
   },
   {
     "guessLat": 34.401962,
@@ -543,7 +581,8 @@
     "finishedAt": "2026-06-08T19:24:00.0000000Z",
     "gameType": "Classic",
     "mapSlug": "japan-practice",
-    "movementRestrictions": 7
+    "movementRestrictions": 7,
+    "mapName": "Japan Practice (Mono)"
   },
   {
     "guessLat": 37.532184,
@@ -557,7 +596,8 @@
     "finishedAt": "2026-06-08T19:24:00.0000000Z",
     "gameType": "Classic",
     "mapSlug": "japan-practice",
-    "movementRestrictions": 7
+    "movementRestrictions": 7,
+    "mapName": "Japan Practice (Mono)"
   },
   {
     "guessLat": 31.305386,
@@ -571,7 +611,8 @@
     "finishedAt": "2026-06-08T19:24:00.0000000Z",
     "gameType": "Classic",
     "mapSlug": "japan-practice",
-    "movementRestrictions": 7
+    "movementRestrictions": 7,
+    "mapName": "Japan Practice (Mono)"
   },
   {
     "guessLat": 57.048926,
@@ -585,7 +626,8 @@
     "finishedAt": "2026-06-15T18:00:00.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "A Community World"
   },
   {
     "guessLat": 5.753139,
@@ -599,7 +641,8 @@
     "finishedAt": "2026-06-15T18:00:00.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "A Community World"
   },
   {
     "guessLat": 49.479488,
@@ -613,7 +656,8 @@
     "finishedAt": "2026-06-15T18:00:00.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "A Community World"
   },
   {
     "guessLat": 62.583174,
@@ -627,7 +671,8 @@
     "finishedAt": "2026-06-15T18:00:00.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "A Community World"
   },
   {
     "guessLat": 50.879832,
@@ -641,7 +686,8 @@
     "finishedAt": "2026-06-15T18:00:00.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "A Community World"
   },
   {
     "guessLat": 41.862266,
@@ -655,7 +701,8 @@
     "finishedAt": "2026-06-15T18:10:48.0000000Z",
     "gameType": "UnrankedDuel",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "A Community World"
   },
   {
     "guessLat": 10.507387,
@@ -669,7 +716,8 @@
     "finishedAt": "2026-06-15T18:10:48.0000000Z",
     "gameType": "UnrankedDuel",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "A Community World"
   },
   {
     "guessLat": 55.040596,
@@ -683,7 +731,8 @@
     "finishedAt": "2026-06-15T18:10:48.0000000Z",
     "gameType": "UnrankedDuel",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "A Community World"
   },
   {
     "guessLat": 45.855253,
@@ -697,7 +746,8 @@
     "finishedAt": "2026-06-15T18:10:48.0000000Z",
     "gameType": "UnrankedDuel",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "A Community World"
   },
   {
     "guessLat": 54.778046,
@@ -711,7 +761,8 @@
     "finishedAt": "2026-06-15T18:10:48.0000000Z",
     "gameType": "UnrankedDuel",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "A Community World"
   },
   {
     "guessLat": 62.605794,
@@ -725,7 +776,8 @@
     "finishedAt": "2026-06-15T18:21:36.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "A Community World"
   },
   {
     "guessLat": 8.159117,
@@ -739,7 +791,8 @@
     "finishedAt": "2026-06-15T18:21:36.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "A Community World"
   },
   {
     "guessLat": 48.141231,
@@ -753,7 +806,8 @@
     "finishedAt": "2026-06-15T18:21:36.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "A Community World"
   },
   {
     "guessLat": -33.501232,
@@ -767,7 +821,8 @@
     "finishedAt": "2026-06-15T18:21:36.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "A Community World"
   },
   {
     "guessLat": 47.324755,
@@ -781,7 +836,8 @@
     "finishedAt": "2026-06-15T18:21:36.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "A Community World"
   },
   {
     "guessLat": 52.669045,
@@ -795,7 +851,8 @@
     "finishedAt": "2026-06-15T18:32:24.0000000Z",
     "gameType": "UnrankedDuel",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "A Community World"
   },
   {
     "guessLat": 21.788789,
@@ -809,7 +866,8 @@
     "finishedAt": "2026-06-15T18:32:24.0000000Z",
     "gameType": "UnrankedDuel",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "A Community World"
   },
   {
     "guessLat": 54.27051,
@@ -823,7 +881,8 @@
     "finishedAt": "2026-06-15T18:32:24.0000000Z",
     "gameType": "UnrankedDuel",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "A Community World"
   },
   {
     "guessLat": 17.824198,
@@ -837,7 +896,8 @@
     "finishedAt": "2026-06-15T18:32:24.0000000Z",
     "gameType": "UnrankedDuel",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "A Community World"
   },
   {
     "guessLat": -0.593922,
@@ -851,7 +911,8 @@
     "finishedAt": "2026-06-15T18:32:24.0000000Z",
     "gameType": "UnrankedDuel",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "A Community World"
   },
   {
     "guessLat": 47.139874,
@@ -865,7 +926,8 @@
     "finishedAt": "2026-06-15T18:43:12.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "62a44b22040f04bd36e8a914",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "A Learnable Meta World"
   },
   {
     "guessLat": -27.548019,
@@ -879,7 +941,8 @@
     "finishedAt": "2026-06-15T18:43:12.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "62a44b22040f04bd36e8a914",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "A Learnable Meta World"
   },
   {
     "guessLat": 19.017804,
@@ -893,7 +956,8 @@
     "finishedAt": "2026-06-15T18:43:12.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "62a44b22040f04bd36e8a914",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "A Learnable Meta World"
   },
   {
     "guessLat": -8.493896,
@@ -907,7 +971,8 @@
     "finishedAt": "2026-06-15T18:43:12.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "62a44b22040f04bd36e8a914",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "A Learnable Meta World"
   },
   {
     "guessLat": 3.218843,
@@ -921,7 +986,8 @@
     "finishedAt": "2026-06-15T18:43:12.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "62a44b22040f04bd36e8a914",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "A Learnable Meta World"
   },
   {
     "guessLat": -19.148783,
@@ -935,7 +1001,8 @@
     "finishedAt": "2026-06-15T18:54:00.0000000Z",
     "gameType": "UnrankedDuel",
     "mapSlug": "62a44b22040f04bd36e8a914",
-    "movementRestrictions": 7
+    "movementRestrictions": 7,
+    "mapName": "A Learnable Meta World"
   },
   {
     "guessLat": 53.833691,
@@ -949,7 +1016,8 @@
     "finishedAt": "2026-06-15T18:54:00.0000000Z",
     "gameType": "UnrankedDuel",
     "mapSlug": "62a44b22040f04bd36e8a914",
-    "movementRestrictions": 7
+    "movementRestrictions": 7,
+    "mapName": "A Learnable Meta World"
   },
   {
     "guessLat": 50.772188,
@@ -963,7 +1031,8 @@
     "finishedAt": "2026-06-15T18:54:00.0000000Z",
     "gameType": "UnrankedDuel",
     "mapSlug": "62a44b22040f04bd36e8a914",
-    "movementRestrictions": 7
+    "movementRestrictions": 7,
+    "mapName": "A Learnable Meta World"
   },
   {
     "guessLat": -32.289257,
@@ -977,7 +1046,8 @@
     "finishedAt": "2026-06-15T18:54:00.0000000Z",
     "gameType": "UnrankedDuel",
     "mapSlug": "62a44b22040f04bd36e8a914",
-    "movementRestrictions": 7
+    "movementRestrictions": 7,
+    "mapName": "A Learnable Meta World"
   },
   {
     "guessLat": 50.578737,
@@ -991,7 +1061,8 @@
     "finishedAt": "2026-06-15T18:54:00.0000000Z",
     "gameType": "UnrankedDuel",
     "mapSlug": "62a44b22040f04bd36e8a914",
-    "movementRestrictions": 7
+    "movementRestrictions": 7,
+    "mapName": "A Learnable Meta World"
   },
   {
     "guessLat": 63.52418,
@@ -1005,7 +1076,8 @@
     "finishedAt": "2026-06-15T19:04:48.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "62a44b22040f04bd36e8a914",
-    "movementRestrictions": 7
+    "movementRestrictions": 7,
+    "mapName": "A Learnable Meta World"
   },
   {
     "guessLat": 43.858913,
@@ -1019,7 +1091,8 @@
     "finishedAt": "2026-06-15T19:04:48.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "62a44b22040f04bd36e8a914",
-    "movementRestrictions": 7
+    "movementRestrictions": 7,
+    "mapName": "A Learnable Meta World"
   },
   {
     "guessLat": 16.513066,
@@ -1033,7 +1106,8 @@
     "finishedAt": "2026-06-15T19:04:48.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "62a44b22040f04bd36e8a914",
-    "movementRestrictions": 7
+    "movementRestrictions": 7,
+    "mapName": "A Learnable Meta World"
   },
   {
     "guessLat": -3.631852,
@@ -1047,7 +1121,8 @@
     "finishedAt": "2026-06-15T19:04:48.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "62a44b22040f04bd36e8a914",
-    "movementRestrictions": 7
+    "movementRestrictions": 7,
+    "mapName": "A Learnable Meta World"
   },
   {
     "guessLat": -30.294993,
@@ -1061,7 +1136,8 @@
     "finishedAt": "2026-06-15T19:04:48.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "62a44b22040f04bd36e8a914",
-    "movementRestrictions": 7
+    "movementRestrictions": 7,
+    "mapName": "A Learnable Meta World"
   },
   {
     "guessLat": 39.951489,
@@ -1075,7 +1151,8 @@
     "finishedAt": "2026-06-15T19:15:36.0000000Z",
     "gameType": "UnrankedDuel",
     "mapSlug": "62a44b22040f04bd36e8a914",
-    "movementRestrictions": 7
+    "movementRestrictions": 7,
+    "mapName": "A Learnable Meta World"
   },
   {
     "guessLat": 35.837664,
@@ -1089,7 +1166,8 @@
     "finishedAt": "2026-06-15T19:15:36.0000000Z",
     "gameType": "UnrankedDuel",
     "mapSlug": "62a44b22040f04bd36e8a914",
-    "movementRestrictions": 7
+    "movementRestrictions": 7,
+    "mapName": "A Learnable Meta World"
   },
   {
     "guessLat": 22.61809,
@@ -1103,7 +1181,8 @@
     "finishedAt": "2026-06-15T19:15:36.0000000Z",
     "gameType": "UnrankedDuel",
     "mapSlug": "62a44b22040f04bd36e8a914",
-    "movementRestrictions": 7
+    "movementRestrictions": 7,
+    "mapName": "A Learnable Meta World"
   },
   {
     "guessLat": 39.562203,
@@ -1117,7 +1196,8 @@
     "finishedAt": "2026-06-15T19:15:36.0000000Z",
     "gameType": "UnrankedDuel",
     "mapSlug": "62a44b22040f04bd36e8a914",
-    "movementRestrictions": 7
+    "movementRestrictions": 7,
+    "mapName": "A Learnable Meta World"
   },
   {
     "guessLat": -12.290322,
@@ -1131,7 +1211,8 @@
     "finishedAt": "2026-06-15T19:15:36.0000000Z",
     "gameType": "UnrankedDuel",
     "mapSlug": "62a44b22040f04bd36e8a914",
-    "movementRestrictions": 7
+    "movementRestrictions": 7,
+    "mapName": "A Learnable Meta World"
   },
   {
     "guessLat": 50.286097,
@@ -1145,7 +1226,8 @@
     "finishedAt": "2026-06-26T22:00:00.0000000Z",
     "gameType": "Worldex",
     "mapSlug": "an-arbitrary-world",
-    "movementRestrictions": 7
+    "movementRestrictions": 7,
+    "mapName": null
   },
   {
     "guessLat": 8.619393,
@@ -1159,7 +1241,8 @@
     "finishedAt": "2026-06-26T22:00:00.0000000Z",
     "gameType": "Worldex",
     "mapSlug": "an-arbitrary-world",
-    "movementRestrictions": 7
+    "movementRestrictions": 7,
+    "mapName": null
   },
   {
     "guessLat": 17.755389,
@@ -1173,7 +1256,8 @@
     "finishedAt": "2026-06-26T22:00:00.0000000Z",
     "gameType": "Worldex",
     "mapSlug": "an-arbitrary-world",
-    "movementRestrictions": 7
+    "movementRestrictions": 7,
+    "mapName": null
   },
   {
     "guessLat": -18.763936,
@@ -1187,7 +1271,8 @@
     "finishedAt": "2026-06-26T22:00:00.0000000Z",
     "gameType": "Worldex",
     "mapSlug": "an-arbitrary-world",
-    "movementRestrictions": 7
+    "movementRestrictions": 7,
+    "mapName": null
   },
   {
     "guessLat": 11.941315,
@@ -1201,7 +1286,8 @@
     "finishedAt": "2026-06-26T22:00:00.0000000Z",
     "gameType": "Worldex",
     "mapSlug": "an-arbitrary-world",
-    "movementRestrictions": 7
+    "movementRestrictions": 7,
+    "mapName": null
   },
   {
     "guessLat": 12.152803,
@@ -1215,7 +1301,8 @@
     "finishedAt": "2026-06-26T22:18:00.0000000Z",
     "gameType": "Classic",
     "mapSlug": "an-arbitrary-world",
-    "movementRestrictions": 7
+    "movementRestrictions": 7,
+    "mapName": null
   },
   {
     "guessLat": 51.506072,
@@ -1229,7 +1316,8 @@
     "finishedAt": "2026-06-26T22:18:00.0000000Z",
     "gameType": "Classic",
     "mapSlug": "an-arbitrary-world",
-    "movementRestrictions": 7
+    "movementRestrictions": 7,
+    "mapName": null
   },
   {
     "guessLat": 55.170381,
@@ -1243,7 +1331,8 @@
     "finishedAt": "2026-06-26T22:18:00.0000000Z",
     "gameType": "Classic",
     "mapSlug": "an-arbitrary-world",
-    "movementRestrictions": 7
+    "movementRestrictions": 7,
+    "mapName": null
   },
   {
     "guessLat": 39.331633,
@@ -1257,7 +1346,8 @@
     "finishedAt": "2026-06-26T22:18:00.0000000Z",
     "gameType": "Classic",
     "mapSlug": "an-arbitrary-world",
-    "movementRestrictions": 7
+    "movementRestrictions": 7,
+    "mapName": null
   },
   {
     "guessLat": 51.481742,
@@ -1271,7 +1361,8 @@
     "finishedAt": "2026-06-26T22:18:00.0000000Z",
     "gameType": "Classic",
     "mapSlug": "an-arbitrary-world",
-    "movementRestrictions": 7
+    "movementRestrictions": 7,
+    "mapName": null
   },
   {
     "guessLat": 39.923572,
@@ -1285,7 +1376,8 @@
     "finishedAt": "2026-07-09T18:00:00.0000000Z",
     "gameType": "DailyChallenge",
     "mapSlug": "world",
-    "movementRestrictions": 0
+    "movementRestrictions": 0,
+    "mapName": "World"
   },
   {
     "guessLat": 49.480054,
@@ -1299,7 +1391,8 @@
     "finishedAt": "2026-07-09T18:00:00.0000000Z",
     "gameType": "DailyChallenge",
     "mapSlug": "world",
-    "movementRestrictions": 0
+    "movementRestrictions": 0,
+    "mapName": "World"
   },
   {
     "guessLat": 17.175863,
@@ -1313,7 +1406,8 @@
     "finishedAt": "2026-07-09T18:00:00.0000000Z",
     "gameType": "DailyChallenge",
     "mapSlug": "world",
-    "movementRestrictions": 0
+    "movementRestrictions": 0,
+    "mapName": "World"
   },
   {
     "guessLat": 62.330087,
@@ -1327,7 +1421,8 @@
     "finishedAt": "2026-07-09T18:00:00.0000000Z",
     "gameType": "DailyChallenge",
     "mapSlug": "world",
-    "movementRestrictions": 0
+    "movementRestrictions": 0,
+    "mapName": "World"
   },
   {
     "guessLat": 55.341232,
@@ -1341,7 +1436,8 @@
     "finishedAt": "2026-07-09T18:00:00.0000000Z",
     "gameType": "DailyChallenge",
     "mapSlug": "world",
-    "movementRestrictions": 0
+    "movementRestrictions": 0,
+    "mapName": "World"
   },
   {
     "guessLat": 62.831241,
@@ -1355,7 +1451,8 @@
     "finishedAt": "2026-07-09T18:12:00.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "A Community World"
   },
   {
     "guessLat": -29.524847,
@@ -1369,7 +1466,8 @@
     "finishedAt": "2026-07-09T18:12:00.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "A Community World"
   },
   {
     "guessLat": 49.953883,
@@ -1383,7 +1481,8 @@
     "finishedAt": "2026-07-09T18:12:00.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "A Community World"
   },
   {
     "guessLat": -34.554016,
@@ -1397,7 +1496,8 @@
     "finishedAt": "2026-07-09T18:12:00.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "A Community World"
   },
   {
     "guessLat": 1.426297,
@@ -1411,7 +1511,8 @@
     "finishedAt": "2026-07-09T18:12:00.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "a-community-world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "A Community World"
   },
   {
     "guessLat": 0,
@@ -1425,7 +1526,8 @@
     "finishedAt": "2026-07-09T18:24:00.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "world",
-    "movementRestrictions": 1
+    "movementRestrictions": 1,
+    "mapName": "World"
   },
   {
     "guessLat": 0,
@@ -1439,7 +1541,8 @@
     "finishedAt": "2026-07-09T18:24:00.0000000Z",
     "gameType": "RankedDuel",
     "mapSlug": "world",
-    "movementRestrictions": 7
+    "movementRestrictions": 7,
+    "mapName": "World"
   },
   {
     "guessLat": -77.5,
@@ -1453,7 +1556,8 @@
     "finishedAt": "2026-07-09T18:24:00.0000000Z",
     "gameType": "Classic",
     "mapSlug": "an-arbitrary-world",
-    "movementRestrictions": 0
+    "movementRestrictions": 0,
+    "mapName": null
   },
   {
     "guessLat": 28.2916,
@@ -1467,6 +1571,7 @@
     "finishedAt": "2026-07-09T18:24:00.0000000Z",
     "gameType": "Classic",
     "mapSlug": "an-arbitrary-world",
-    "movementRestrictions": 0
+    "movementRestrictions": 0,
+    "mapName": null
   }
 ]
