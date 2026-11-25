@@ -1,15 +1,35 @@
 ---
+import Dashboard from "../components/Dashboard.astro";
 import Header from "../components/Header.astro";
 import Upload from "../components/Upload.astro";
 import Layout from "../layouts/Layout.astro";
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
 
 <Layout>
     <Header />
-    <main class="grid flex-1 place-items-center p-6 bg-ctp-base">
-        <Upload />
+    <main
+        class="flex-1 p-6 bg-ctp-base
+            group data-[view=upload]:grid data-[view=upload]:place-items-center"
+        data-view="upload"
+        id="main"
+    >
+        <div id="uploadView" class="group-data-[view=dashboard]:hidden">
+            <Upload />
+        </div>
+        <div class="group-data-[view=upload]:hidden w-full">
+            <Dashboard />
+        </div>
     </main>
 </Layout>
+
+<script>
+    import { $enrichedRounds } from "../state/store";
+
+    const mainView = document.getElementById("main");
+    if (mainView === null) throw new Error("mainView not found");
+
+    $enrichedRounds.subscribe((rounds) => {
+        if (rounds.length > 0) mainView.dataset.view = "dashboard";
+        else mainView.dataset.view = "upload";
+    });
+</script>
