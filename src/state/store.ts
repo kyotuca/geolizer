@@ -2,6 +2,7 @@ import { atom, computed } from "nanostores";
 import type { EnrichedRound, FilterState, GameType, MoveMode, RawRound } from "../types/geoguessr";
 import { applyFilter, createDefaultFilters } from "../engine/filter";
 import { computeKpiMetrics } from "../engine/metrics";
+import { parseGuessesJson } from "../engine/parser";
 
 export const $enrichedRounds = atom<readonly EnrichedRound[]>([]);
 export const $filters = atom<FilterState>(createDefaultFilters());
@@ -47,4 +48,12 @@ export function toggleGameType(gameType: GameType) {
         set.add(gameType)
     }
     patchFilters({ gameTypes: set })
+}
+
+export async function loadDemoData() {
+    const res = await fetch("/demo-guesses.json");
+    if (!(res).ok) throw new Error("Missing demo json");
+    const { rounds } = parseGuessesJson(await res.text());
+    loadRounds(rounds);
+
 }
