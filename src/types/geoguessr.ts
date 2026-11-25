@@ -80,6 +80,8 @@ export interface KpiMetrics {
   //nations
   countryAccuracyPctg: number | null;
   maxCountryStreak: number;
+  validCountryCount: number;
+  correctCountryCount: number;
   //distances
   medianDistanceKm: number | null;
   distanceP10Km: number | null;
