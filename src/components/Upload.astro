@@ -49,8 +49,8 @@
         <button
             type="button"
             id="fileButton"
-            class="rounded-lg inline-flex gap-3 items-center justify-center bg-ctp-surface0 px-4 py-2
-         font-semibold text-ctp-text text-center cursor-pointer w-full font-sans hover:bg-ctp-overlay0 transition"
+            class="rounded-lg inline-flex gap-3 items-center justify-center bg-ctp-surface2 px-4 py-2
+         font-semibold text-ctp-text text-center cursor-pointer w-full font-sans hover:bg-ctp-overlay2 transition"
         >
             <svg
                 class="w-5 h-5"
@@ -68,6 +68,16 @@
             Upload JSON
         </button>
     </div>
+    <div class="mt-4">
+        <button
+            type="button"
+            id="demoButton"
+            class="rounded-lg inline-flex gap-3 items-center justify-center bg-ctp-surface0 px-4 py-2
+            font-semibold text-ctp-subtext0 text-center cursor-pointer w-80 font-sans hover:bg-ctp-overlay0 transition"
+        >
+            Load Demo Data
+        </button>
+    </div>
     <p
         id="uploadStatus"
         data-state="idle"
@@ -78,18 +88,20 @@
 
 <script>
     import { parseGuessesJson } from "../engine/parser";
-    import { loadRounds } from "../state/store";
+    import { loadDemoData, loadRounds } from "../state/store";
 
     const uploadButton = document.getElementById("fileButton");
     const fileInput = document.getElementById("fileInput");
     const status = document.getElementById("uploadStatus");
     const dropzone = document.getElementById("dropzone");
+    const demoButton = document.getElementById("demoButton");
 
     if (
         !(uploadButton instanceof HTMLElement) ||
         !(fileInput instanceof HTMLInputElement) ||
         !(status instanceof HTMLElement) ||
-        !(dropzone instanceof HTMLElement)
+        !(dropzone instanceof HTMLElement) ||
+        !(demoButton instanceof HTMLElement)
     ) {
         throw new Error("Missing data");
     }
@@ -149,5 +161,8 @@
     });
     uploadButton.addEventListener("click", () => {
         fileInput.click();
+    });
+    demoButton.addEventListener("click", async () => {
+        await loadDemoData();
     });
 </script>
