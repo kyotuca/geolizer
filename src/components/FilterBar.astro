@@ -162,22 +162,32 @@
             dateTo.min = rounds[0].dateIso;
             dateTo.max = rounds[rounds.length - 1].dateIso;
             const typeMap = new Map<string, number>();
-            const mapSlug = new Map<string, number>();
+            const mapSlug = new Map<string, { name: string; count: number }>();
             for (const round of rounds) {
                 typeMap.set(
                     round.gameType,
                     (typeMap.get(round.gameType) ?? 0) + 1,
                 );
-                mapSlug.set(
-                    round.mapSlug,
-                    (mapSlug.get(round.mapSlug) ?? 0) + 1,
-                );
+                const existing = mapSlug.get(round.mapSlug);
+                if (existing !== undefined) {
+                    existing.count += 1;
+                    if (
+                        existing.name === round.mapSlug &&
+                        round.mapName !== round.mapSlug
+                    )
+                        existing.name = round.mapName;
+                } else {
+                    mapSlug.set(round.mapSlug, {
+                        name: round.mapName,
+                        count: 1,
+                    });
+                }
             }
             const sortedTypes = [...typeMap.entries()].sort(
                 (a, b) => b[1] - a[1],
             );
             const sortedMaps = [...mapSlug.entries()].sort(
-                (a, b) => b[1] - a[1],
+                (a, b) => b[1].count - a[1].count,
             );
             const typeButtons = sortedTypes.map(([gameType]) => {
                 const btn = document.createElement("button");
@@ -193,10 +203,10 @@
             allOpt.textContent = "All maps";
             const mapOptions = sortedMaps
                 .slice(0, 30)
-                .map(([mapSlug, count]) => {
+                .map(([mapSlug, entry]) => {
                     const opt = document.createElement("option");
                     opt.value = mapSlug;
-                    opt.textContent = `${mapSlug} (${count})`;
+                    opt.textContent = `${entry.name} (${entry.count})`;
                     return opt;
                 });
             gameTypeChips.replaceChildren(...typeButtons);
