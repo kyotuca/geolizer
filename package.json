@@ -12,8 +12,10 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@catppuccin/palette": "^1.8.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.13",
+    "chart.js": "^4.6.2",
     "nanostores": "^1.5.5",
     "tailwindcss": "^4.3.5"
   },
