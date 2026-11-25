@@ -55,5 +55,4 @@ export async function loadDemoData() {
     if (!(res).ok) throw new Error("Missing demo json");
     const { rounds } = parseGuessesJson(await res.text());
     loadRounds(rounds);
-
 }
