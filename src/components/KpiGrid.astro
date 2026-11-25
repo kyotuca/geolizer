@@ -1,0 +1,184 @@
+---
+---
+
+<section
+    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4
+    *:bg-ctp-mantle *:border *:border-ctp-surface0 *:rounded-2xl *:p-5 *:hover:border-ctp-mauve
+    *:transition *:flex *:flex-col *:justify-between"
+>
+    <div>
+        <div class="flex items-center justify-between text-xs text-ctp-subtext0 font-medium">
+            <span>Total Rounds & games</span>
+            <span class="w-2.5 h-2.5 bg-ctp-mauve rounded-full"></span>
+        </div>
+        <div class="mt-2 flex items-baseline gap-2">
+            <span
+                data-kpi="filteredRounds"
+                class="font-mono tabular-nums text-2xl text-ctp-mauve font-bold"
+            >
+                0
+            </span>{" "}
+            rounds in{" "}
+            <span
+                data-kpi="totalGames"
+                class="font-mono tabular-nums text-ctp-mauve"
+            >
+                0
+            </span>{" "}
+            games
+        </div>
+        <div class="mt-2 text-xs text-ctp-subtext0">
+            <span data-kpi="gamesPctg" class="font-mono tabular-nums">
+                0
+            </span>
+            % of the uploaded total
+        </div>
+    </div>
+    <div>
+        <div class="flex items-center justify-between text-xs font-medium text-ctp-subtext0">
+            <span>Average and Median Score</span>
+            <span class="w-2.5 h-2.5 bg-ctp-blue rounded-full"></span>
+        </div>
+        <div class="mt-2 flex items-baseline gap-2">
+            <span
+                data-kpi="avgScore"
+                class="font-mono tabular-nums text-2xl text-ctp-blue font-bold"
+            >
+                {" "}
+                0{" "}
+            </span>{" "}
+            avg,
+            <span
+                data-kpi="medianScore"
+                class="font-mono tabular-nums text-ctp-blue"
+            >
+                {" "}
+                0{" "}
+            </span>{" "}
+            median
+        </div>
+        <div class="mt-2 text-xs text-ctp-subtext0">
+            deviation med-avg{" "}
+            <span data-kpi="medianDev" class="font-mono tabular-nums">
+                0
+            </span>{" "}
+            pt
+        </div>
+    </div>
+    <div>
+        <div class="flex items-center justify-between text-xs font-medium text-ctp-subtext0">
+            <span>Nation accuracy</span>
+            <span class="w-2.5 h-2.5 bg-ctp-teal rounded-full"></span>
+        </div>
+        <div class="mt-2 flex items-baseline gap-2">
+            <span
+                data-kpi="nationPctg"
+                class="font-mono tabular-nums text-2xl text-ctp-teal font-bold"
+            >
+                {" "}
+                0%{" "}
+            </span>{" "}
+            ,
+            <span
+                data-kpi="maxStreak"
+                class="font-mono tabular-nums text-ctp-teal"
+            >
+                0
+            </span>
+            Max Streak
+        </div>
+        <div class="mt-2 text-xs text-ctp-subtext0">
+            <span data-kpi="validRounds" class="font-mono tabular-nums">
+                0
+            </span>
+            /
+            <span data-kpi="totalRounds" class="font-mono tabular-nums">
+                0
+            </span>{" "}
+            valid rounds
+        </div>
+    </div>
+    <div>
+        <div class="flex items-center justify-between text-xs font-medium text-ctp-subtext0">
+            <span>Median distance</span>
+            <span class="w-2.5 h-2.5 bg-ctp-sapphire rounded-full"></span>
+        </div>
+        <div class="mt-2 flex items-baseline gap-2">
+            <span
+                data-kpi="medianDistance"
+                class="font-mono tabular-nums text-2xl text-ctp-sapphire font-bold"
+            >
+                {" "}
+                0{" "}
+            </span>{" "}
+            Km
+        </div>
+        <div class="mt-2 text-xs text-ctp-subtext0">
+            P10:
+            <span data-kpi="p10" class="font-mono tabular-nums">
+                0
+            </span>
+            , P90:
+            <span data-kpi="p90" class="font-mono tabular-nums">
+                0
+            </span>{" "}
+        </div>
+    </div>
+    <div>
+        <div class="flex items-center justify-between text-xs font-medium text-ctp-subtext0">
+            <span>5Ks</span>
+            <span class="w-2.5 h-2.5 bg-ctp-green rounded-full"></span>
+        </div>
+        <div class="mt-2 flex items-baseline gap-2">
+            <span
+                data-kpi="5KAmount"
+                class="font-mono tabular-nums text-2xl text-ctp-green font-bold"
+            >
+                {" "}
+                0
+            </span>{" "}
+            ,
+            <span
+                data-kpi="5KPctg"
+                class="font-mono tabular-nums text-ctp-green"
+            >
+                0%
+            </span>
+        </div>
+        <div class="mt-2 text-xs text-ctp-subtext0">
+            Near-5k (4900 - 4999):{" "}
+            <span data-kpi="near5KAmount" class="font-mono tabular-nums">
+                0
+            </span>
+        </div>
+    </div>
+    <div>
+        <div class="flex items-center justify-between text-xs font-medium text-ctp-subtext0">
+            <span>Blunders & Consistency</span>
+            <span class="w-2.5 h-2.5 bg-ctp-red rounded-full"></span>
+        </div>
+        <div class="mt-2 flex items-baseline gap-2">
+            <span
+                data-kpi="blunderPctg"
+                class="font-mono tabular-nums text-2xl text-ctp-red font-bold"
+            >
+                0%
+            </span>{" "}
+            ,
+            <span
+                data-kpi="blunderTotal"
+                class="font-mono tabular-nums text-ctp-red"
+            >
+                0
+            </span>{" "}
+            &lt; 1000pt
+        </div>
+        <div class="mt-2 text-xs text-ctp-subtext0">
+            score IQR:
+            <span data-kpi="scoreIQR" class="font-mono tabular-nums">
+                0
+            </span>{" "}
+            pt
+        </div>
+    </div>
+</section>
