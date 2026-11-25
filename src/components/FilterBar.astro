@@ -1,0 +1,119 @@
+<div
+    class="bg-ctp-mantle border border-ctp-surface0 rounded-xl p-4 flex
+    flex-wrap items-center md:sticky md:top-16 z-20 gap-4"
+>
+    <!--Date Chips -->
+    <div
+        class="flex flex-wrap gap-3 text-sm bg-ctp-crust items-center border rounded-2xl
+         text-ctp-text border-ctp-surface0 pl-3 pr-3 pt-1 pb-1"
+    >
+        <span>From</span>
+        <input type="date" id="filterDateFrom" />
+        <span>To</span>
+        <input type="date" id="filterDateTo" />
+    </div>
+    <!-- Movement Chips -->
+    <div id="moveChips" class="flex gap-3 items-center">
+        <span class="text-xs text-ctp-subtext0">MOVEMENT</span>
+        <button
+            type="button"
+            data-mode="Move"
+            data-active="false"
+            class="move-chip"
+        >
+            Move
+        </button>
+        <button
+            type="button"
+            data-mode="NoMove"
+            data-active="false"
+            class="move-chip"
+        >
+            No Move
+        </button>
+        <button
+            type="button"
+            data-mode="NMPZ"
+            data-active="false"
+            class="move-chip"
+        >
+            NMPZ
+        </button>
+    </div>
+    <!-- Modes Chip -->
+    <div class="flex flex-wrap gap-3 items-center">
+        <span class="text-ctp-subtext0 text-xs">MODES</span>
+        <div
+            id="gameTypeChips"
+            class="flex flex-wrap gap-3 items-center justify-center"
+        ></div>
+    </div>
+    <!-- Maps selector -->
+    <div class="flex flex-wrap gap-3 items-center">
+        <span class="text-ctp-subtext0 text-xs">MAPS</span>
+        <select
+            id="filterMap"
+            class="bg-ctp-crust border border-ctp-surface0 pr-10 pl-1 pt-1 pb-1 rounded-xl"
+        >
+            <option value="">All maps</option>
+        </select>
+    </div>
+    <!-- Single country checkbox -->
+    <div
+        class="flex flex-wrap border gap-3 bg-ctp-crust rounded-2xl items-center text-sm
+        border-ctp-surface0 pl-3 pr-3 pt-1 pb-1"
+    >
+        <label class="inline-flex cursor-pointer items-center gap-3 select-none">
+            <input
+                type="checkbox"
+                id="filterExcludeMono"
+                class="peer sr-only"
+            />
+            <span
+                class="relative h-6 w-11 rounded-full bg-ctp-surface0 transition after:absolute after:top-0.5
+                    after:left-0.5 after:h-5 after:w-5 after:rounded-full after:bg-ctp-overlay0
+                    after:transition-transform after:content-[''] peer-checked:bg-ctp-mauve
+                    peer-checked:after:translate-x-5 peer-focus-visible:ring-2 peer-checked:after:bg-ctp-crust
+                    peer-focus-visible:ring-ctp-mauve peer-focus-visible:ring-offset-2"
+            ></span>
+            <span class="text-sm text-ctp-subtext0">
+                Exclude single nation maps
+            </span>
+        </label>
+    </div>
+    <!-- Round counter -->
+    <div class="flex flex-wrap gap-3 items-center ml-auto">
+        <span class="font-mono tabular-nums" id="filterCount"></span>
+        <button
+            type="button"
+            id="filterReset"
+            class="text-ctp-red text-xs cursor-pointer"
+        >
+            Reset Filters
+        </button>
+    </div>
+</div>
+
+<script>
+    const dateFrom = document.getElementById("filterDateFrom");
+    const dateTo = document.getElementById("filterDateTo");
+    const excludeMono = document.getElementById("filterExcludeMono");
+    const mapPick = document.getElementById("filterMap");
+    const reset = document.getElementById("filterReset");
+    const moveChips = document.getElementById("moveChips");
+    const gameTypeChips = document.getElementById("gameTypeChips");
+    const countSpan = document.getElementById("filterCount");
+
+    if (
+        !(dateFrom instanceof HTMLInputElement) ||
+        !(dateTo instanceof HTMLInputElement) ||
+        !(excludeMono instanceof HTMLInputElement) ||
+        !(mapPick instanceof HTMLSelectElement) ||
+        !(reset instanceof HTMLButtonElement) ||
+        !(moveChips instanceof HTMLElement) ||
+        !(gameTypeChips instanceof HTMLElement) ||
+        !(countSpan instanceof HTMLSpanElement)
+    ) {
+        throw new Error("Failed to find required filter elements");
+    }
+</script>

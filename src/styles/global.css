@@ -6,3 +6,18 @@
   --font-display: var(--font-heading), sans-serif;
   --font-mono: var(--font-mono-custom), monospace;
 }
+
+
+@layer components {
+  .move-chip {
+    @apply rounded-2xl border pl-2 pr-2 bg-ctp-crust border-ctp-surface0 text-ctp-text cursor-pointer
+     data-[active=true]:bg-ctp-blue/20 data-[active=true]:text-ctp-blue data-[active=true]:border-ctp-blue;
+  }
+}
+
+@layer components {
+  .mode-chip {
+    @apply rounded-2xl border pl-2 pr-2 bg-ctp-crust border-ctp-surface0 text-ctp-text cursor-pointer
+     data-[active=true]:bg-ctp-mauve/20 data-[active=true]:text-ctp-mauve data-[active=true]:border-ctp-mauve;
+  }
+}
