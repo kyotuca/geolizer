@@ -91,3 +91,134 @@ export function computeKpiMetrics(filtered: readonly EnrichedRound[], totalRound
 
 
 }
+
+export function computeScoreHistogram(rounds: readonly EnrichedRound[]): { labels: string[], counts: number[] } {
+    const labels: string[] = [];
+    const counts: number[] = new Array<number>(21).fill(0);
+    for (let i = 0; i < 20; i++) {
+        labels.push(`${i * 250}-${i * 250 + 249}`);
+    }
+    labels.push("5K");
+    for (const rnd of rounds) {
+        if (rnd.isFiveK) counts[20] += 1;
+        else {
+            const idx = Math.min(19, Math.max(0, Math.floor(rnd.roundScore / 250)));
+            counts[idx] += 1;
+        }
+    }
+    return { labels, counts };
+}
+
+export function computeDistanceDistribution
+    (rounds: readonly EnrichedRound[])
+    : {
+        labels: string[]; counts: number[]; percentiles:
+        { p10: number | null; p25: number | null; p50: number | null; p75: number | null; p90: number | null }
+    } {
+    const labels: string[] = ["<1 km", "1-5 km", "5-25 km", "25-100 km",
+        "100-500 km", "500-2k km", "2k-5k km", ">5k km"];
+    const thresholds = [1, 5, 25, 100, 500, 2000, 5000];
+    const counts: number[] = new Array<number>(8).fill(0);
+    const distances: number[] = [];
+    for (const rnd of rounds) {
+        if (rnd.isTimeout) continue;
+        distances.push(rnd.distanceKm);
+        const found = thresholds.findIndex((val) => val > rnd.distanceKm);
+        const idx = found === -1 ? 7 : found;
+        counts[idx] += 1;
+    }
+    distances.sort((a, b) => a - b);
+    return {
+        labels,
+        counts,
+        percentiles: {
+            p10: quantileSorted(distances, 0.1),
+            p25: quantileSorted(distances, 0.25),
+            p50: quantileSorted(distances, 0.5),
+            p75: quantileSorted(distances, 0.75),
+            p90: quantileSorted(distances, 0.9),
+        }
+    }
+}
+
+export function computeRollingTrend(rounds: readonly EnrichedRound[], windowSize: number): { labels: string[]; avgScores: number[]; accuracyPctgs: (number | null)[] } {
+    const MAX_POINTS = 250;
+    if (rounds.length === 0 || windowSize <= 0) {
+        return { labels: [], avgScores: [], accuracyPctgs: [] };
+    }
+    const realWindow = Math.min(windowSize, rounds.length);
+    let labels: string[] = [];
+    let avgScores: number[] = [];
+    let accuracyPctgs: (number | null)[] = [];
+    let scoreSum = 0;
+    let validCountries = 0;
+    let correctCountries = 0;
+    for (let i = 0; i < rounds.length; i++) {
+        const rnd = rounds[i];
+        if (rnd.roundCountryCode !== null) validCountries += 1;
+        if (rnd.isCorrectCountry) correctCountries += 1;
+        scoreSum += rounds[i].roundScore;
+        if (i >= realWindow) {
+            const oldRnd = rounds[i - realWindow];
+            if (oldRnd.roundCountryCode !== null) validCountries -= 1;
+            if (oldRnd.isCorrectCountry) correctCountries -= 1;
+            scoreSum -= oldRnd.roundScore;
+        }
+        if (i >= realWindow - 1) {
+            labels.push(rounds[i].dateIso);
+            avgScores.push(scoreSum / realWindow);
+            accuracyPctgs.push(validCountries > 0 ? (correctCountries / validCountries) * 100 : null)
+        }
+    }
+    if (labels.length <= MAX_POINTS) {
+        return { labels, avgScores, accuracyPctgs };
+    } else {
+        const step = Math.ceil(labels.length / 250);
+        let filteredLabels: string[] = [];
+        let filteredAvgScores: number[] = [];
+        let filteredAccuracyPctgs: (number | null)[] = []
+        let k;
+        let i = 0
+        for (k = 0; k < labels.length; k += step) {
+            filteredLabels[i] = labels[k];
+            filteredAvgScores[i] = avgScores[k];
+            filteredAccuracyPctgs[i] = accuracyPctgs[k];
+            i += 1;
+        }
+        let finalRoundIdx = labels.length - 1;
+        if (k - step < finalRoundIdx) {
+            filteredLabels[i] = labels[finalRoundIdx];
+            filteredAvgScores[i] = avgScores[finalRoundIdx];
+            filteredAccuracyPctgs[i] = accuracyPctgs[finalRoundIdx];
+        }
+        return { labels: filteredLabels, avgScores: filteredAvgScores, accuracyPctgs: filteredAccuracyPctgs }
+    }
+}
+
+export function computeCategoryComparison(rounds: readonly EnrichedRound[], getKey: (r: EnrichedRound) => string)
+    : { label: string; count: number; avgScore: number; accuracyPctg: number | null }[] {
+    const groups = new Map<string, { count: number; scoreSum: number; validCountries: number; correctCountries: number }>();
+    for (const rnd of rounds) {
+        const key = getKey(rnd);
+        let acc = groups.get(key);
+        if (acc === undefined) {
+            acc = { count: 0, scoreSum: 0, validCountries: 0, correctCountries: 0 }
+            groups.set(key, acc);
+        }
+        acc.count += 1;
+        acc.scoreSum += rnd.roundScore;
+        if (rnd.roundCountryCode !== null) {
+            acc.validCountries += 1;
+        }
+        if (rnd.isCorrectCountry) {
+            acc.correctCountries += 1;
+        }
+    }
+    let res = [...groups.entries()].map(([label, acc]) => {
+        const avgScore = acc.scoreSum / acc.count;
+        const accuracyPctg = acc.validCountries > 0 ? (acc.correctCountries / acc.validCountries) * 100 : null;
+        return { label, count: acc.count, avgScore, accuracyPctg };
+    });
+    res.sort((a, b) => b.count - a.count);
+    return res;
+}
