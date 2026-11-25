@@ -48,8 +48,8 @@
             >
                 {" "}
                 0{" "}
-            </span>{" "}
-            avg,
+            </span>
+            avg &bull;
             <span
                 data-kpi="medianScore"
                 class="font-mono tabular-nums text-ctp-blue"
@@ -81,7 +81,7 @@
                 {" "}
                 0%{" "}
             </span>{" "}
-            ,
+            &bull;
             <span
                 data-kpi="maxStreak"
                 class="font-mono tabular-nums text-ctp-teal"
@@ -142,7 +142,7 @@
                 {" "}
                 0
             </span>{" "}
-            ,
+            &bull;
             <span
                 data-kpi="5KPctg"
                 class="font-mono tabular-nums text-ctp-green"
@@ -170,7 +170,7 @@
             >
                 0%
             </span>{" "}
-            ,
+            &bull;
             <span
                 data-kpi="blunderTotal"
                 class="font-mono tabular-nums text-ctp-red"
@@ -188,3 +188,79 @@
         </div>
     </div>
 </section>
+
+<script>
+    import { $metrics } from "../state/store";
+
+    const kpiMap: Map<string, HTMLElement> = new Map<string, HTMLElement>(
+        Array.from(document.querySelectorAll<HTMLElement>("[data-kpi]")).map(
+            (el) => [el.dataset.kpi ?? "", el],
+        ),
+    );
+
+    function setKPI(key: string, updatedValue: number | null) {
+        const kpi = kpiMap.get(key);
+        if (kpi === undefined) return;
+        switch (key) {
+            case "gamesPctg":
+                kpi.textContent = formatKPI(updatedValue, 1, "%");
+                break;
+            case "nationPctg":
+                kpi.textContent = formatKPI(updatedValue, 1, "%");
+                break;
+            case "p10":
+                kpi.textContent = formatKPI(updatedValue, 1, " Km");
+                break;
+            case "p90":
+                kpi.textContent = formatKPI(updatedValue, 0, " Km");
+                break;
+            case "5KPctg":
+                kpi.textContent = formatKPI(updatedValue, 1, "%");
+                break;
+            case "blunderPctg":
+                kpi.textContent = formatKPI(updatedValue, 1, "%");
+                break;
+            default:
+                kpi.textContent = formatKPI(updatedValue);
+        }
+    }
+
+    function formatKPI(value: number | null, digits = 0, suffix = ""): string {
+        if (value === null) {
+            return "/";
+        }
+        return value.toFixed(digits) + suffix;
+    }
+
+    $metrics.subscribe((m) => {
+        setKPI("filteredRounds", m.filteredRounds);
+        setKPI("totalGames", m.gamesCount);
+        setKPI("gamesPctg", m.filteredPctg);
+        setKPI("avgScore", m.avgScore);
+        setKPI("medianScore", m.medianScore);
+        setKPI(
+            "medianDev",
+            m.medianScore !== null && m.avgScore !== null
+                ? m.medianScore - m.avgScore
+                : null,
+        );
+        setKPI("nationPctg", m.countryAccuracyPctg);
+        setKPI("maxStreak", m.maxCountryStreak);
+        setKPI("correctCountries", m.correctCountryCount);
+        setKPI("validCountries", m.validCountryCount);
+        setKPI("medianDistance", m.medianDistanceKm);
+        setKPI("p10", m.distanceP10Km);
+        setKPI("p90", m.distanceP90Km);
+        setKPI("5KAmount", m.fiveKCount);
+        setKPI(
+            "5KPctg",
+            m.filteredRounds > 0
+                ? (m.fiveKCount / m.filteredRounds) * 100
+                : null,
+        );
+        setKPI("near5KAmount", m.nearFiveKCount);
+        setKPI("blunderPctg", m.blunderRatePctg);
+        setKPI("blunderTotal", m.blunderCount);
+        setKPI("scoreIQR", m.scoreIqr);
+    });
+</script>
