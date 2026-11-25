@@ -18,7 +18,7 @@ export const MovementFlag = {
 
 export type MoveMode = "Move" | "NoMove" | "NMPZ" | "Other";
 
-export type CompassSector = "N" | "NE" | "E" | "SE" | "S" | "SO" | "O" | "NO";
+export type CompassSector = "N" | "NE" | "E" | "SE" | "S" | "SW" | "W" | "NW";
 
 export interface RawRound {
   guessLat: number;
