@@ -23,7 +23,7 @@ import Layout from "../layouts/Layout.astro";
 </Layout>
 
 <script>
-    import { $enrichedRounds } from "../state/store";
+    import { $enrichedRounds, loadDemoData } from "../state/store";
 
     const mainView = document.getElementById("main");
     if (mainView === null) throw new Error("mainView not found");
@@ -32,4 +32,8 @@ import Layout from "../layouts/Layout.astro";
         if (rounds.length > 0) mainView.dataset.view = "dashboard";
         else mainView.dataset.view = "upload";
     });
+
+    if (new URLSearchParams(window.location.search).has("demo")) {
+        loadDemoData().catch(console.error);
+    }
 </script>
