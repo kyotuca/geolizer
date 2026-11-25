@@ -13,7 +13,7 @@ export function createDefaultFilters(): FilterState {
 
 function matchesFilter(round: EnrichedRound, filter: FilterState): boolean {
     if (filter.dateFrom !== null && round.dateIso < filter.dateFrom) return false;
-    if (filter.dateTo !== null && round.dateIso < filter.dateTo) return false;
+    if (filter.dateTo !== null && round.dateIso > filter.dateTo) return false;
     if (filter.moveModes.size > 0 && !filter.moveModes.has(round.moveMode)) return false;
     if (filter.gameTypes.size > 0 && !filter.gameTypes.has(round.gameType)) return false;
     if (filter.mapSlug !== null && round.mapSlug !== filter.mapSlug) return false;
