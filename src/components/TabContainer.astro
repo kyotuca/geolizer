@@ -1,0 +1,98 @@
+<nav
+    class="flex overflow-x-auto gap-2 border-b border-ctp-surface0 pb-1"
+    id="tabBar"
+>
+    <button
+        type="button"
+        data-tab="distributions"
+        data-active="true"
+        class="tab-button"
+    >
+        1. Distributions & Trends
+    </button>
+    <button
+        type="button"
+        data-tab="habits"
+        data-active="false"
+        class="tab-button"
+    >
+        2. Habits and Biases
+    </button>
+    <button
+        type="button"
+        data-tab="countries"
+        data-active="false"
+        class="tab-button"
+    >
+        3. Countries, Quadrants & Mixups
+    </button>
+    <button type="button" data-tab="map" data-active="false" class="tab-button">
+        4. Guess Map
+    </button>
+</nav>
+<section
+    data-panel="distributions"
+    data-visible="false"
+    class="data-[visible=false]:hidden"
+>
+    FOo
+</section>
+<section
+    data-panel="habits"
+    data-visible="false"
+    class="data-[visible=false]:hidden"
+>
+    bar
+</section>
+<section
+    data-panel="countries"
+    data-visible="false"
+    class="data-[visible=false]:hidden"
+>
+    baz
+</section>
+<section
+    data-panel="map"
+    data-visible="false"
+    class="data-[visible=false]:hidden"
+>
+    quux
+</section>
+
+<script>
+    import { $activeTab } from "../state/store";
+    import type { TabId } from "../types/geoguessr";
+
+    const tabBar = document.getElementById("tabBar");
+    if (!(tabBar instanceof HTMLElement)) throw new Error("Missing tabBar");
+
+    function isTabId(v: string | undefined): v is TabId {
+        return (
+            v === "distributions" ||
+            v === "habits" ||
+            v === "countries" ||
+            v === "map"
+        );
+    }
+
+    tabBar.addEventListener("click", (event) => {
+        if (!(event.target instanceof Element)) return;
+        const btn = event.target.closest<HTMLButtonElement>("button[data-tab]");
+        if (btn === null) return;
+        if (isTabId(btn.dataset.tab)) {
+            $activeTab.set(btn.dataset.tab);
+        }
+    });
+
+    const buttons =
+        tabBar.querySelectorAll<HTMLButtonElement>("button[data-tab]");
+    const panels = document.querySelectorAll<HTMLElement>("[data-panel]");
+    $activeTab.subscribe((active) => {
+        for (const btn of buttons) {
+            btn.dataset.active = String(btn.dataset.tab === active);
+        }
+        for (const pnl of panels) {
+            pnl.dataset.visible = String(pnl.dataset.panel === active);
+        }
+    });
+</script>
