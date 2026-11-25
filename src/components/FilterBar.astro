@@ -95,6 +95,17 @@
 </div>
 
 <script>
+    import {
+        $enrichedRounds,
+        $filters,
+        $metrics,
+        patchFilters,
+        resetFilters,
+        toggleGameType,
+        toggleMoveMode,
+    } from "../state/store";
+    import type { FilterState, MoveMode } from "../types/geoguessr";
+
     const dateFrom = document.getElementById("filterDateFrom");
     const dateTo = document.getElementById("filterDateTo");
     const excludeMono = document.getElementById("filterExcludeMono");
@@ -116,4 +127,120 @@
     ) {
         throw new Error("Failed to find required filter elements");
     }
+
+    function isMoveMode(v: string | undefined): v is MoveMode {
+        return v === "Move" || v === "NoMove" || v === "NMPZ" || v === "Other";
+    }
+
+    const syncUi = (filter: FilterState) => {
+        const moveButtons =
+            moveChips.querySelectorAll<HTMLButtonElement>("button[data-mode]");
+        const gameTypeButtons =
+            gameTypeChips.querySelectorAll<HTMLButtonElement>(
+                "button[data-gametype]",
+            );
+        dateFrom.value = filter.dateFrom ?? "";
+        dateTo.value = filter.dateTo ?? "";
+        excludeMono.checked = filter.excludeMonoCountryMaps;
+        mapPick.value = filter.mapSlug ?? "";
+        for (const btn of moveButtons) {
+            const mode = btn.dataset.mode;
+            const active = isMoveMode(mode) && filter.moveModes.has(mode);
+            btn.dataset.active = String(active);
+        }
+        for (const btn of gameTypeButtons) {
+            const gt = btn.dataset.gametype;
+            const active = gt !== undefined && filter.gameTypes.has(gt);
+            btn.dataset.active = String(active);
+        }
+    };
+
+    $enrichedRounds.subscribe((rounds) => {
+        if (rounds.length > 0) {
+            dateFrom.min = rounds[0].dateIso;
+            dateFrom.max = rounds[rounds.length - 1].dateIso;
+            dateTo.min = rounds[0].dateIso;
+            dateTo.max = rounds[rounds.length - 1].dateIso;
+            const typeMap = new Map<string, number>();
+            const mapSlug = new Map<string, number>();
+            for (const round of rounds) {
+                typeMap.set(
+                    round.gameType,
+                    (typeMap.get(round.gameType) ?? 0) + 1,
+                );
+                mapSlug.set(
+                    round.mapSlug,
+                    (mapSlug.get(round.mapSlug) ?? 0) + 1,
+                );
+            }
+            const sortedTypes = [...typeMap.entries()].sort(
+                (a, b) => b[1] - a[1],
+            );
+            const sortedMaps = [...mapSlug.entries()].sort(
+                (a, b) => b[1] - a[1],
+            );
+            const typeButtons = sortedTypes.map(([gameType]) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.dataset.gametype = gameType;
+                btn.dataset.active = "false";
+                btn.textContent = gameType;
+                btn.className = "mode-chip";
+                return btn;
+            });
+            const allOpt = document.createElement("option");
+            allOpt.value = "";
+            allOpt.textContent = "All maps";
+            const mapOptions = sortedMaps
+                .slice(0, 30)
+                .map(([mapSlug, count]) => {
+                    const opt = document.createElement("option");
+                    opt.value = mapSlug;
+                    opt.textContent = `${mapSlug} (${count})`;
+                    return opt;
+                });
+            gameTypeChips.replaceChildren(...typeButtons);
+            mapPick.replaceChildren(allOpt, ...mapOptions);
+            syncUi($filters.get());
+        }
+    });
+
+    reset.addEventListener("click", () => {
+        resetFilters();
+    });
+    dateFrom.addEventListener("change", () => {
+        patchFilters({ dateFrom: dateFrom.value || null });
+    });
+    dateTo.addEventListener("change", () => {
+        patchFilters({ dateTo: dateTo.value || null });
+    });
+    mapPick.addEventListener("change", () => {
+        patchFilters({ mapSlug: mapPick.value || null });
+    });
+    excludeMono.addEventListener("change", () => {
+        patchFilters({ excludeMonoCountryMaps: excludeMono.checked });
+    });
+    moveChips.addEventListener("click", (e) => {
+        if (!(e.target instanceof Element)) return;
+        const btn = e.target.closest<HTMLButtonElement>("button[data-mode]");
+        if (btn === null) return;
+        const mode = btn.dataset.mode;
+        if (isMoveMode(mode)) toggleMoveMode(mode);
+    });
+    gameTypeChips.addEventListener("click", (e) => {
+        if (!(e.target instanceof Element)) return;
+        const btn = e.target.closest<HTMLButtonElement>(
+            "button[data-gametype]",
+        );
+        if (btn === null) return;
+        const gt = btn.dataset.gametype;
+        if (gt !== undefined) {
+            toggleGameType(gt);
+        }
+    });
+
+    $filters.subscribe(syncUi);
+    $metrics.subscribe((m) => {
+        countSpan.textContent = `${m.filteredRounds} / ${m.totalRounds} rounds`;
+    });
 </script>
