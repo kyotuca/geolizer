@@ -1,5 +1,5 @@
 import { atom, computed } from "nanostores";
-import type { EnrichedRound, FilterState, RawRound } from "../types/geoguessr";
+import type { EnrichedRound, FilterState, GameType, MoveMode, RawRound } from "../types/geoguessr";
 import { applyFilter, createDefaultFilters } from "../engine/filter";
 import { computeKpiMetrics } from "../engine/metrics";
 
@@ -26,4 +26,25 @@ export function patchFilters(partial: Partial<FilterState>) {
         ...$filters.get(),
         ...partial
     });
+}
+
+export function toggleMoveMode(mode: MoveMode) {
+
+    const set = new Set($filters.get().moveModes);
+    if (set.has(mode)) {
+        set.delete(mode)
+    } else {
+        set.add(mode)
+    }
+    patchFilters({ moveModes: set })
+}
+
+export function toggleGameType(gameType: GameType) {
+    const set = new Set($filters.get().gameTypes);
+    if (set.has(gameType)) {
+        set.delete(gameType)
+    } else {
+        set.add(gameType)
+    }
+    patchFilters({ gameTypes: set })
 }
