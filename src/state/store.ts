@@ -1,5 +1,5 @@
 import { atom, computed } from "nanostores";
-import type { EnrichedRound, FilterState, GameType, MoveMode, RawRound } from "../types/geoguessr";
+import type { EnrichedRound, FilterState, GameType, MoveMode, RawRound, TabId } from "../types/geoguessr";
 import { applyFilter, createDefaultFilters } from "../engine/filter";
 import { computeKpiMetrics } from "../engine/metrics";
 import { parseGuessesJson } from "../engine/parser";
@@ -56,3 +56,6 @@ export async function loadDemoData() {
     const { rounds } = parseGuessesJson(await res.text());
     loadRounds(rounds);
 }
+
+
+export const $activeTab = atom<TabId>("distributions");

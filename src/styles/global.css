@@ -21,3 +21,13 @@
      data-[active=true]:bg-ctp-mauve/20 data-[active=true]:text-ctp-mauve data-[active=true]:border-ctp-mauve;
   }
 }
+
+
+@layer components {
+  .tab-button {
+    @apply shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-t-xl text-xs sm:text-sm
+     font-bold text-ctp-subtext0 bg-ctp-base
+     data-[active=true]:border-b-2 data-[active=true]:border-ctp-mauve data-[active=true]:text-ctp-mauve
+     data-[active=true]:bg-ctp-mantle transition cursor-pointer
+  }
+}
