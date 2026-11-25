@@ -74,6 +74,8 @@ export function computeKpiMetrics(filtered: readonly EnrichedRound[], totalRound
 
         countryAccuracyPctg: validCountryCount > 0 ? (correctCountryCount / validCountryCount) * 100 : null,
         maxCountryStreak,
+        validCountryCount,
+        correctCountryCount,
 
         medianDistanceKm: quantileSorted(distances, 0.5),
         distanceP10Km: quantileSorted(distances, 0.1),
