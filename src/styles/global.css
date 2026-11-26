@@ -31,3 +31,7 @@
      data-[active=true]:bg-ctp-mantle transition cursor-pointer
   }
 }
+
+:root{
+  color-scheme: dark;
+}
