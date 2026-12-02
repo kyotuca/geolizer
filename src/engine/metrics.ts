@@ -1,5 +1,36 @@
 import type { EnrichedRound, KpiMetrics } from "../types/geoguessr";
 
+export interface CategoryStat {
+    label: string;
+    count: number;
+    avgScore: number;
+    accuracyPctg: number | null
+}
+
+export interface ScoreHistogram {
+    labels: string[],
+    counts: number[]
+}
+
+export interface DistanceDistribution {
+    labels: string[];
+    counts: number[];
+    percentiles: {
+        p10: number | null;
+        p25: number | null;
+        p50: number | null;
+        p75: number | null;
+        p90: number | null
+    }
+}
+
+export interface RollingTrend {
+    labels: string[];
+    avgScores: number[];
+    accuracyPctgs: (number | null)[]
+}
+
+
 export function mean(values: readonly number[]): number | null {
     if (values.length === 0) {
         return null;
@@ -92,7 +123,7 @@ export function computeKpiMetrics(filtered: readonly EnrichedRound[], totalRound
 
 }
 
-export function computeScoreHistogram(rounds: readonly EnrichedRound[]): { labels: string[], counts: number[] } {
+export function computeScoreHistogram(rounds: readonly EnrichedRound[]): ScoreHistogram {
     const labels: string[] = [];
     const counts: number[] = new Array<number>(21).fill(0);
     for (let i = 0; i < 20; i++) {
@@ -111,10 +142,7 @@ export function computeScoreHistogram(rounds: readonly EnrichedRound[]): { label
 
 export function computeDistanceDistribution
     (rounds: readonly EnrichedRound[])
-    : {
-        labels: string[]; counts: number[]; percentiles:
-        { p10: number | null; p25: number | null; p50: number | null; p75: number | null; p90: number | null }
-    } {
+    : DistanceDistribution {
     const labels: string[] = ["<1 km", "1-5 km", "5-25 km", "25-100 km",
         "100-500 km", "500-2k km", "2k-5k km", ">5k km"];
     const thresholds = [1, 5, 25, 100, 500, 2000, 5000];
@@ -141,7 +169,7 @@ export function computeDistanceDistribution
     }
 }
 
-export function computeRollingTrend(rounds: readonly EnrichedRound[], windowSize: number): { labels: string[]; avgScores: number[]; accuracyPctgs: (number | null)[] } {
+export function computeRollingTrend(rounds: readonly EnrichedRound[], windowSize: number): RollingTrend {
     const MAX_POINTS = 250;
     if (rounds.length === 0 || windowSize <= 0) {
         return { labels: [], avgScores: [], accuracyPctgs: [] };
@@ -196,7 +224,7 @@ export function computeRollingTrend(rounds: readonly EnrichedRound[], windowSize
 }
 
 export function computeCategoryComparison(rounds: readonly EnrichedRound[], getKey: (r: EnrichedRound) => string)
-    : { label: string; count: number; avgScore: number; accuracyPctg: number | null }[] {
+    : CategoryStat[] {
     const groups = new Map<string, { count: number; scoreSum: number; validCountries: number; correctCountries: number }>();
     for (const rnd of rounds) {
         const key = getKey(rnd);
