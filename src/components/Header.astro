@@ -12,8 +12,11 @@ const { subtitle } = Astro.props;
   class="sticky top-0 flex flex-wrap items-center justify-between
   gap-4 border-b border-ctp-surface0 bg-ctp-mantle px-6 py-3.5 backdrop-blur-md z-30"
 >
-  <div class="flex items-baseline gap-3">
-    <h1 class="text-lg font-bold tracking-tight text-ctp-mauve font-display">
+  <div class="flex items-baseline gap-3 cursor-pointer">
+    <h1
+      id="title"
+      class="text-lg font-bold tracking-tight text-ctp-mauve font-display"
+    >
       GeoLizer
     </h1>
     {subtitle && (
@@ -22,3 +25,11 @@ const { subtitle } = Astro.props;
   </div>
   <slot />
 </header>
+
+<script>
+  const title = document.getElementById("title");
+  if (title === null) throw new Error("error!");
+  title.addEventListener("click", () => {
+    window.location.reload();
+  });
+</script>

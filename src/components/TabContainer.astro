@@ -1,3 +1,7 @@
+---
+import DistributionTab from "./tabs/DistributionTab.astro";
+---
+
 <nav
     class="flex overflow-x-auto gap-2 border-b border-ctp-surface0 pb-1"
     id="tabBar"
@@ -33,28 +37,28 @@
 <section
     data-panel="distributions"
     data-visible="false"
-    class="data-[visible=false]:hidden"
+    class="data-[visible=false]:hidden mt-4"
 >
-    FOo
+    <DistributionTab />
 </section>
 <section
     data-panel="habits"
     data-visible="false"
-    class="data-[visible=false]:hidden"
+    class="data-[visible=false]:hidden mt-4"
 >
     bar
 </section>
 <section
     data-panel="countries"
     data-visible="false"
-    class="data-[visible=false]:hidden"
+    class="data-[visible=false]:hidden mt-4"
 >
     baz
 </section>
 <section
     data-panel="map"
     data-visible="false"
-    class="data-[visible=false]:hidden"
+    class="data-[visible=false]:hidden mt-4"
 >
     quux
 </section>

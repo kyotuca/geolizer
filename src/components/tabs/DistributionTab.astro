@@ -1,0 +1,174 @@
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="dashboard-card">
+        <h3>Score Distribution</h3>
+        <div class="relative h-64">
+            <canvas id="scoreHistCanvas"></canvas>
+        </div>
+    </div>
+    <div class="dashboard-card">
+        <h3>Distance Distributions</h3>
+        <div class="flex flex-row flex-wrap gap-2 p-2 [&>span]:distance-chip">
+            <span class="font-mono tabular-nums" data-dist-p="p10">
+                P10: —
+            </span>
+            <span class="font-mono tabular-nums" data-dist-p="p25">
+                P25: —
+            </span>
+            <span class="font-mono tabular-nums" data-dist-p="p50">
+                P50: —
+            </span>
+            <span class="font-mono tabular-nums" data-dist-p="p75">
+                P75: —
+            </span>
+            <span class="font-mono tabular-nums" data-dist-p="p90">
+                P90: —
+            </span>
+        </div>
+        <div class="relative h-64">
+            <canvas id="distHistCanvas"></canvas>
+        </div>
+    </div>
+    <div class="dashboard-card lg:col-span-2">
+        <h3>Scoring Trends</h3>
+        <div id="trendWindowChips" class="flex flex-row flex-wrap gap-2 p-2">
+            <span>Window size</span>
+            <button data-window="25" class="mode-chip">
+                25
+            </button>
+            <button data-window="50" class="mode-chip" data-active="true">
+                50
+            </button>
+            <button data-window="100" class="mode-chip">
+                100
+            </button>
+            <button data-window="200" class="mode-chip">
+                200
+            </button>
+        </div>
+        <div class="relative h-72">
+            <canvas id="trendCanvas"></canvas>
+        </div>
+    </div>
+    <div class="dashboard-card">
+        <h3>Moving Mode Comparison</h3>
+        <div class="relative h-64">
+            <canvas id="moveCompCanvas"></canvas>
+        </div>
+    </div>
+    <div class="dashboard-card">
+        <h3>Game Mode Comparison</h3>
+        <div class="relative h-64">
+            <canvas id="gameCompCanvas"></canvas>
+        </div>
+    </div>
+</div>
+
+<script>
+    import { DistributionsCharts } from "../../charts/distributions";
+    import {
+        computeCategoryComparison,
+        computeDistanceDistribution,
+        computeRollingTrend,
+        computeScoreHistogram,
+    } from "../../engine/metrics";
+    import {
+        $activeTab,
+        $enrichedRounds,
+        $filteredRounds,
+    } from "../../state/store";
+
+    const score = document.getElementById("scoreHistCanvas");
+    const dist = document.getElementById("distHistCanvas");
+    const trend = document.getElementById("trendCanvas");
+    const move = document.getElementById("moveCompCanvas");
+    const game = document.getElementById("gameCompCanvas");
+    const trendChips = document.getElementById("trendWindowChips");
+
+    const chipMap: Map<string, HTMLElement> = new Map<string, HTMLElement>(
+        Array.from(document.querySelectorAll<HTMLElement>("[data-dist-p]")).map(
+            (el) => [el.dataset.distP ?? "", el],
+        ),
+    );
+
+    const windowChips = Array.from(
+        document.querySelectorAll<HTMLElement>("[data-window]"),
+    );
+
+    if (
+        !(score instanceof HTMLCanvasElement) ||
+        !(dist instanceof HTMLCanvasElement) ||
+        !(trend instanceof HTMLCanvasElement) ||
+        !(move instanceof HTMLCanvasElement) ||
+        !(game instanceof HTMLCanvasElement) ||
+        !(trendChips instanceof HTMLElement)
+    ) {
+        throw new Error("missing element");
+    }
+
+    const chart = new DistributionsCharts({ score, dist, trend, move, game });
+    let isDirty = true;
+    let windowSize = 50;
+
+    function render() {
+        const rounds = $filteredRounds.get();
+        if ($enrichedRounds.get().length === 0) return;
+        const scoreHist = computeScoreHistogram(rounds);
+        const distHist = computeDistanceDistribution(rounds);
+        const rollingTrend = computeRollingTrend(rounds, windowSize);
+        const moveComp = computeCategoryComparison(rounds, (r) => r.moveMode);
+        const gameComp = computeCategoryComparison(rounds, (r) => r.gameType);
+
+        for (const [key, val] of Object.entries(distHist.percentiles)) {
+            const el = chipMap.get(key);
+            if (!el) continue;
+            if (val === null) {
+                el.textContent = `${key.toUpperCase()}: —`;
+            } else if (val < 10) {
+                el.textContent = `${key.toUpperCase()}: ${val.toFixed(1)} km`;
+            } else {
+                el.textContent = `${key.toUpperCase()}: ${Math.floor(val)} km`;
+            }
+        }
+        chart.updateScoreHistogram(scoreHist);
+        chart.updateDistanceDistribution(distHist);
+        chart.updateRollingTrend(rollingTrend);
+        chart.updateMoveComparison(moveComp);
+        chart.updateGameComparison(gameComp);
+        isDirty = false;
+    }
+
+    $filteredRounds.subscribe(() => {
+        isDirty = true;
+        if ($activeTab.get() === "distributions") {
+            requestAnimationFrame(render);
+        }
+    });
+
+    $activeTab.subscribe(($tab) => {
+        if ($tab === "distributions" && isDirty) {
+            requestAnimationFrame(render);
+        }
+    });
+
+    trendChips.addEventListener("click", (e) => {
+        if (!(e.target instanceof Element)) return;
+        const btn = e.target.closest<HTMLButtonElement>("button[data-window]");
+        if (!btn) return;
+        const nextWindow = Number(btn.dataset.window);
+        if (
+            !Number.isFinite(nextWindow) ||
+            nextWindow <= 0 ||
+            nextWindow === windowSize
+        )
+            return;
+        windowSize = nextWindow;
+        for (const b of windowChips) {
+            b.dataset.active = String(b === btn);
+        }
+        if ($enrichedRounds.get().length > 0) {
+            chart.updateRollingTrend(
+                computeRollingTrend($filteredRounds.get(), windowSize),
+            );
+        }
+    });
+</script>
