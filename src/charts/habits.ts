@@ -118,14 +118,15 @@ export class HabitsCharts {
         }
     }
 
-    upsertHourlyChart(chart: Chart<"bar", (number | null)[]> | null, canvas: HTMLCanvasElement, buckets: readonly BucketStat[]) {
+    upsertHourlyChart(chart: Chart<"bar", (number | null)[]> | null, canvas: HTMLCanvasElement, buckets: readonly BucketStat[]): Chart<"bar", (number | null)[]> {
         if (chart !== null) {
             chart.data.labels = buckets.map(b => b.label);
             chart.data.datasets[0].data = buckets.map(b => b.avgScore);
             chart.data.datasets[1].data = buckets.map(b => b.count);
             chart.update("none");
+            return chart;
         } else {
-            this.hourChart = new Chart(canvas, {
+            return new Chart(canvas, {
                 type: "bar",
                 data: {
                     labels: buckets.map(b => b.label),
@@ -172,11 +173,11 @@ export class HabitsCharts {
     }
 
     public updateHourlyChart(buckets: readonly BucketStat[]) {
-        this.upsertHourlyChart(this.hourChart, this.hourCv, buckets);
+        this.hourChart = this.upsertHourlyChart(this.hourChart, this.hourCv, buckets);
     }
 
     public updateWeekdayChart(buckets: readonly BucketStat[]) {
-        this.upsertHourlyChart(this.weekdayChart, this.weekdayCv, buckets);
+        this.weekdayChart = this.upsertHourlyChart(this.weekdayChart, this.weekdayCv, buckets);
     }
 
 }
