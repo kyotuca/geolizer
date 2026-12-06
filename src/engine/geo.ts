@@ -146,3 +146,13 @@ export function countryToContinent(code: string | null): Continent {
   if (!code) return "Other";
   return COUNTRY_TO_CONTINENT[code.toLowerCase()] ?? "Other";
 }
+
+export function countryCodeToName(code: string | null): string {
+  if (!code) return "Other";
+  const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
+  try {
+    return regionNames.of(code.trim().toUpperCase()) ?? code;
+  } catch {
+    return code;
+  }
+}

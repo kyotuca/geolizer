@@ -1,0 +1,48 @@
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="dashboard-card">
+        <div class="relative h-64">
+            <h3>Mistake Compass</h3>
+            <div class="text-ctp-subtext0 text-sm m-2">Cardinal direction of the guess compared to the real point</div>
+            <div class="flex">
+                <div class="flex flex-wrap border gap-3 bg-ctp-crust rounded-2xl items-center text-sm
+            border-ctp-surface0 pl-3 pr-3 pt-1 pb-1">
+                    <label class="inline-flex grow-0 cursor-pointer items-center gap-3 select-none">
+                        <input
+                            type="checkbox"
+                            id="filterExcludeMono"
+                            class="peer sr-only"
+                        />
+                        <span
+                            class="relative h-6 w-11 rounded-full bg-ctp-surface0 transition after:absolute after:top-0.5
+                                after:left-0.5 after:h-5 after:w-5 after:rounded-full after:bg-ctp-overlay0
+                                after:transition-transform after:content-[''] peer-checked:bg-ctp-mauve
+                                peer-checked:after:translate-x-5 peer-focus-visible:ring-2 peer-checked:after:bg-ctp-crust
+                                peer-focus-visible:ring-ctp-mauve peer-focus-visible:ring-offset-2"
+                        ></span>
+                        <span class="text-sm text-ctp-subtext0">
+                            Exclude single nation maps
+                        </span>
+                    </label>
+                </div>
+                <select
+                    id="filterCountries"
+                    class="bg-ctp-crust border border-ctp-surface0 pr-10 pl-1 pt-1 pb-1 rounded-xl ml-auto"
+                >
+                    <option value="">All countries</option>
+                </select>
+            </div>
+            <canvas id="radarCanvas"></canvas>
+            <div class="text-ctp-subtext0 text-sm m-2">
+                <span>
+                    You need at least 6 round with a directional error to calculate a bias {" "}
+                </span>
+                <span>-</span>
+                <span> found</span>
+            </div>
+        </div>
+    </div>
+    <div class="dashboard-card"></div>
+    <div class="dashboard-card"></div>
+    <div class="dashboard-card"></div>
+    <div class="dashboard-card"></div>
+</div>
