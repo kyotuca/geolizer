@@ -1,6 +1,6 @@
 import Chart from "chart.js/auto";
 import { applyChartTheme, palette, withAlpha } from "./chartTheme";
-import type { DirectionalBias } from "../engine/habits";
+import type { BucketStat, ContinentStats, DirectionalBias } from "../engine/habits";
 
 export interface HabitsCanvases {
     radar: HTMLCanvasElement;
@@ -78,6 +78,105 @@ export class HabitsCharts {
                 }
             })
         }
+    }
+
+    public updateContinentChart(stats: readonly ContinentStats[]) {
+        if (this.continentChart !== null) {
+            this.continentChart.data.labels = stats.map(s => `${s.continent} (${s.count})`);
+            this.continentChart.data.datasets[0].data = stats.map(s => s.avgScore);
+            this.continentChart.update("none");
+        } else {
+            this.continentChart = new Chart(this.continentCv, {
+                type: "bar",
+                data: {
+                    labels: stats.map(s => `${s.continent} (${s.count})`),
+                    datasets: [
+                        {
+                            label: "Average Score",
+                            data: stats.map(s => s.avgScore),
+                            borderColor: palette.blue.hex,
+                            backgroundColor: withAlpha(palette.blue.hex, 0.8),
+                            borderRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    indexAxis: "y",
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 5000
+                        }
+                    }
+                }
+            })
+        }
+    }
+
+    upsertHourlyChart(chart: Chart<"bar", (number | null)[]> | null, canvas: HTMLCanvasElement, buckets: readonly BucketStat[]) {
+        if (chart !== null) {
+            chart.data.labels = buckets.map(b => b.label);
+            chart.data.datasets[0].data = buckets.map(b => b.avgScore);
+            chart.data.datasets[1].data = buckets.map(b => b.count);
+            chart.update("none");
+        } else {
+            this.hourChart = new Chart(canvas, {
+                type: "bar",
+                data: {
+                    labels: buckets.map(b => b.label),
+                    datasets: [
+                        {
+                            label: "Average Score",
+                            data: buckets.map(b => b.avgScore),
+                            borderColor: palette.blue.hex,
+                            backgroundColor: withAlpha(palette.blue.hex, 0.8),
+                            borderRadius: 4,
+                            yAxisID: "yScore"
+                        },
+                        {
+                            label: "Count",
+                            data: buckets.map(b => b.count),
+                            borderColor: palette.overlay0.hex,
+                            backgroundColor: withAlpha(palette.overlay0.hex, 0.8),
+                            borderRadius: 4,
+                            yAxisID: "yCount"
+                        }
+                    ]
+                },
+                options: {
+                    plugins: {
+                        legend: {
+                            display: true
+                        }
+                    },
+                    scales: {
+                        yScore: {
+                            beginAtZero: true,
+                            max: 5000,
+                            position: "left"
+                        },
+                        yCount: {
+                            beginAtZero: true,
+                            grid: { drawOnChartArea: false },
+                            position: "right"
+                        },
+                    }
+                }
+            })
+        }
+    }
+
+    public updateHourlyChart(buckets: readonly BucketStat[]) {
+        this.upsertHourlyChart(this.hourChart, this.hourCv, buckets);
+    }
+
+    public updateWeekdayChart(buckets: readonly BucketStat[]) {
+        this.upsertHourlyChart(this.weekdayChart, this.weekdayCv, buckets);
     }
 
 }
