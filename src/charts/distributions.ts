@@ -32,20 +32,21 @@ export class DistributionsCharts {
     }
 
     public updateScoreHistogram(hist: ScoreHistogram) {
-        const colorArray = Array.from({ length: 21 }, (_, i) => {
-            if (i < 4) {
-                return withAlpha(palette.red.hex, 0.75);
-            } else if (i === 20) {
-                return withAlpha(palette.green.hex, 0.85);
-            } else {
-                return withAlpha(palette.blue.hex, 0.75);
-            }
-        });
         if (this.scoreChart !== null) {
             this.scoreChart.data.labels = hist.labels;
             this.scoreChart.data.datasets[0].data = hist.counts;
             this.scoreChart.update("none");
         } else {
+
+            const colorArray = Array.from({ length: 21 }, (_, i) => {
+                if (i < 4) {
+                    return withAlpha(palette.red.hex, 0.75);
+                } else if (i === 20) {
+                    return withAlpha(palette.green.hex, 0.85);
+                } else {
+                    return withAlpha(palette.blue.hex, 0.75);
+                }
+            });
             this.scoreChart = new Chart(this.scoreCv, {
                 type: 'bar',
                 data: {
