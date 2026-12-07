@@ -7,6 +7,7 @@ import {
 
 const EARTH_RADIUS_KM = 6371.0088;
 const DEG_TO_RAD = Math.PI / 180;
+const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
 export const SECTORS: readonly CompassSector[] = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
 
 /** Sferical distance calculator (haversine)*/
@@ -149,10 +150,17 @@ export function countryToContinent(code: string | null): Continent {
 
 export function countryCodeToName(code: string | null): string {
   if (!code) return "Other";
-  const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
   try {
     return regionNames.of(code.trim().toUpperCase()) ?? code;
   } catch {
     return code;
+  }
+}
+
+export function countryLabel(cc: string) {
+  try {
+    return `${regionNames.of(cc.trim().toUpperCase()) ?? cc.toUpperCase()}`;
+  } catch {
+    return cc.toUpperCase();
   }
 }

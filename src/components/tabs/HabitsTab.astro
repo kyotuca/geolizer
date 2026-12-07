@@ -1,48 +1,242 @@
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
     <div class="dashboard-card">
-        <div class="relative h-64">
-            <h3>Mistake Compass</h3>
-            <div class="text-ctp-subtext0 text-sm m-2">Cardinal direction of the guess compared to the real point</div>
-            <div class="flex">
-                <div class="flex flex-wrap border gap-3 bg-ctp-crust rounded-2xl items-center text-sm
-            border-ctp-surface0 pl-3 pr-3 pt-1 pb-1">
-                    <label class="inline-flex grow-0 cursor-pointer items-center gap-3 select-none">
-                        <input
-                            type="checkbox"
-                            id="filterExcludeMono"
-                            class="peer sr-only"
-                        />
-                        <span
-                            class="relative h-6 w-11 rounded-full bg-ctp-surface0 transition after:absolute after:top-0.5
+        <h3>Mistake Compass</h3>
+        <div class="text-ctp-subtext0 text-sm m-2">
+            Cardinal direction of the guess compared to the real point
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+            <div
+                class="flex flex-wrap border gap-3 bg-ctp-crust rounded-2xl items-center text-sm
+            border-ctp-surface0 pl-3 pr-3 pt-1 pb-1"
+            >
+                <label class="inline-flex grow-0 cursor-pointer items-center gap-3 select-none">
+                    <input
+                        type="checkbox"
+                        id="radarSameCountry"
+                        class="peer sr-only"
+                    />
+                    <span
+                        class="relative h-6 w-11 rounded-full bg-ctp-surface0 transition after:absolute after:top-0.5
                                 after:left-0.5 after:h-5 after:w-5 after:rounded-full after:bg-ctp-overlay0
                                 after:transition-transform after:content-[''] peer-checked:bg-ctp-mauve
                                 peer-checked:after:translate-x-5 peer-focus-visible:ring-2 peer-checked:after:bg-ctp-crust
                                 peer-focus-visible:ring-ctp-mauve peer-focus-visible:ring-offset-2"
-                        ></span>
-                        <span class="text-sm text-ctp-subtext0">
-                            Exclude single nation maps
-                        </span>
-                    </label>
-                </div>
-                <select
-                    id="filterCountries"
-                    class="bg-ctp-crust border border-ctp-surface0 pr-10 pl-1 pt-1 pb-1 rounded-xl ml-auto"
-                >
-                    <option value="">All countries</option>
-                </select>
+                    ></span>
+                    <span class="text-sm text-ctp-subtext0">
+                        Same country only
+                    </span>
+                </label>
             </div>
+            <select
+                id="radarCountries"
+                class="bg-ctp-crust border border-ctp-surface0 pr-10 pl-1 pt-1 pb-1 rounded-xl ml-auto"
+            >
+                <option value="">All countries</option>
+            </select>
+        </div>
+        <div class="relative h-64 w-full">
             <canvas id="radarCanvas"></canvas>
-            <div class="text-ctp-subtext0 text-sm m-2">
-                <span>
-                    You need at least 6 round with a directional error to calculate a bias {" "}
-                </span>
-                <span>-</span>
-                <span> found</span>
-            </div>
+        </div>
+        <div></div>
+        <div class="text-ctp-subtext0 text-sm m-2" id="radarBiasSummary">
+            You need at least 6 round with a directional error to calculate a
+            bias (- Found)
         </div>
     </div>
-    <div class="dashboard-card"></div>
-    <div class="dashboard-card"></div>
-    <div class="dashboard-card"></div>
-    <div class="dashboard-card"></div>
+    <div class="dashboard-card">
+        <h3>Performance by Continent</h3>
+        <div class="relative h-56 w-full">
+            <canvas id="continentCanvas"></canvas>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left">
+                <thead>
+                    <tr class="text-ctp-subtext0 border-b border-ctp-surface0 [&_th]:py-1.5 [&_th]:px-2">
+                        <th>Continent</th>
+                        <th>Round</th>
+                        <th>Avg Score</th>
+                        <th>Accuracy</th>
+                        <th>Med. Dist.</th>
+                    </tr>
+                </thead>
+                <tbody
+                    id="continentTableBody"
+                    class="font-mono tabular-nums divide-y divide-ctp-surface0"
+                ></tbody>
+            </table>
+        </div>
+    </div>
+    <div class="dashboard-card">
+        <h3>Performance by Hour</h3>
+        <div class="relative h-64 w-full">
+            <canvas id="hourCanvas"></canvas>
+        </div>
+    </div>
+    <div class="dashboard-card">
+        <h3>Performance by Weekday</h3>
+        <div class="relative h-64 w-full">
+            <canvas id="weekdayCanvas"></canvas>
+        </div>
+    </div>
+    <div class="dashboard-card lg:col-span-2">
+        <h3>Session Fatigue</h3>
+        <div class="relative h-72 w-full">
+            <canvas id="fatigueCanvas"></canvas>
+        </div>
+    </div>
 </div>
+
+<script>
+    import { HabitsCharts } from "../../charts/habits";
+    import type { EnrichedRound } from "../../types/geoguessr";
+    import { countryLabel } from "../../engine/geo";
+    import {
+        computeContinentStats,
+        computeDirectionalBias,
+        computeSessionFatigue,
+        computeTimeHabits,
+        type ContinentStats,
+    } from "../../engine/habits";
+    import {
+        $activeTab,
+        $enrichedRounds,
+        $filteredRounds,
+    } from "../../state/store";
+
+    const radar = document.getElementById("radarCanvas");
+    const continent = document.getElementById("continentCanvas");
+    const hour = document.getElementById("hourCanvas");
+    const weekday = document.getElementById("weekdayCanvas");
+    const fatigue = document.getElementById("fatigueCanvas");
+
+    const radarCountrySel = document.getElementById("radarCountries");
+    const radarSameCountry = document.getElementById("radarSameCountry");
+    const radarBiasSummary = document.getElementById("radarBiasSummary");
+    const continentTableBody = document.getElementById("continentTableBody");
+
+    if (
+        !(radar instanceof HTMLCanvasElement) ||
+        !(continent instanceof HTMLCanvasElement) ||
+        !(hour instanceof HTMLCanvasElement) ||
+        !(weekday instanceof HTMLCanvasElement) ||
+        !(fatigue instanceof HTMLCanvasElement) ||
+        !(radarCountrySel instanceof HTMLSelectElement) ||
+        !(radarSameCountry instanceof HTMLInputElement) ||
+        !(radarBiasSummary instanceof HTMLElement) ||
+        !(continentTableBody instanceof HTMLElement)
+    ) {
+        throw new Error("element not found");
+    }
+
+    const chart = new HabitsCharts({
+        radar,
+        continent,
+        hour,
+        weekday,
+        fatigue,
+    });
+    let isDirty = true;
+
+    const syncCountryOptions = (rounds: readonly EnrichedRound[]) => {
+        const prev = radarCountrySel.value;
+        const countryMap = new Map<string, number>();
+        for (const r of rounds) {
+            if (r.roundCountryCode === null) continue;
+            const count = countryMap.get(r.roundCountryCode) ?? 0;
+            countryMap.set(r.roundCountryCode, count + 1);
+        }
+
+        let sorted = Array.from(countryMap).sort((a, b) => b[1] - a[1]);
+        let allOpt = document.createElement("option");
+        allOpt.value = "";
+        allOpt.textContent = "All countries";
+        let options = sorted.map(([cc, count]) => {
+            const opt = document.createElement("option");
+            opt.value = cc;
+            opt.textContent = `${countryLabel(cc)} (${count})`;
+            return opt;
+        });
+        radarCountrySel.replaceChildren(allOpt, ...options);
+        if (prev !== "" && countryMap.has(prev))
+            radarCountrySel.value = prev ?? "";
+    };
+
+    const renderBias = () => {
+        const bias = computeDirectionalBias($filteredRounds.get(), {
+            sameCountryOnly: radarSameCountry.checked,
+            countryCode: radarCountrySel.value || null,
+        });
+        chart.updateCompassRadar(bias);
+        if (bias.totalUsed < 6) {
+            radarBiasSummary.textContent = `You need at least 6 rounds with a directional error to calculate a bias (${bias.totalUsed} rounds found)`;
+        } else if (bias.biasStrength === null || bias.biasStrength < 0.08) {
+            radarBiasSummary.textContent = `Errors are well balanced across directions (${bias.totalUsed} rounds found)`;
+        } else {
+            radarBiasSummary.textContent = `Of ${bias.totalUsed} rounds, \
+            the ${bias.dominantSector} sector has ${bias.dominantPctg?.toFixed(1)}% of them.\
+            Average Direction: ${bias.meanSector}`;
+        }
+    };
+
+    const renderContinentTable = (stats: readonly ContinentStats[]) => {
+        const rows = stats.map((s) => {
+            const tr = document.createElement("tr");
+            tr.className = "hover:bg-ctp-surface0/40";
+            const col_items = [
+                `${s.continent}`,
+                `${s.count}`,
+                `${s.avgScore.toFixed(1)}`,
+                s.accuracyPctg !== null ? `${s.accuracyPctg.toFixed(1)}%` : "—",
+                s.medianDistanceKm !== null
+                    ? s.medianDistanceKm < 10
+                        ? `${s.medianDistanceKm.toFixed(1)} km`
+                        : `${Math.round(s.medianDistanceKm)} km`
+                    : "—",
+            ];
+            for (const col of col_items) {
+                const td = document.createElement("td");
+                td.className = "py-1.5 px-2";
+                td.textContent = col;
+                tr.appendChild(td);
+            }
+            return tr;
+        });
+        continentTableBody?.replaceChildren(...rows);
+    };
+
+    const render = () => {
+        const allRounds = $enrichedRounds.get();
+        const filteredRounds = $filteredRounds.get();
+        if (allRounds.length === 0) return;
+
+        syncCountryOptions(filteredRounds);
+        renderBias();
+
+        const contStats = computeContinentStats(filteredRounds);
+        chart.updateContinentChart(contStats);
+        renderContinentTable(contStats);
+
+        const timeHabits = computeTimeHabits(filteredRounds);
+        chart.updateHourlyChart(timeHabits.byHour);
+        chart.updateWeekdayChart(timeHabits.byWeekday);
+
+        chart.updateSessionFatigue(computeSessionFatigue(filteredRounds));
+        isDirty = false;
+    };
+
+    $filteredRounds.subscribe(() => {
+        isDirty = true;
+        if ($activeTab.get() === "habits") {
+            requestAnimationFrame(render);
+        }
+    });
+
+    $activeTab.subscribe(($tab) => {
+        if ($tab === "habits" && isDirty) {
+            requestAnimationFrame(render);
+        }
+    });
+
+    radarSameCountry.addEventListener("change", renderBias);
+    radarCountrySel.addEventListener("change", renderBias);
+</script>
