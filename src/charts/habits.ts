@@ -18,8 +18,8 @@ export class HabitsCharts {
     private readonly fatigueCv: HTMLCanvasElement;
     private radarChart: Chart<"radar"> | null = null;
     private continentChart: Chart<"bar"> | null = null;
-    private hourChart: Chart<"bar", (number | null)[]> | null = null;
-    private weekdayChart: Chart<"bar", (number | null)[]> | null = null;
+    private hourChart: Chart<"bar" | "line", (number | null)[]> | null = null;
+    private weekdayChart: Chart<"bar" | "line", (number | null)[]> | null = null;
     private fatigueChart: Chart<"line", (number | null)[]> | null = null;
 
     constructor(charts: HabitsCanvases) {
@@ -118,7 +118,7 @@ export class HabitsCharts {
         }
     }
 
-    private upsertHourlyChart(chart: Chart<"bar", (number | null)[]> | null, canvas: HTMLCanvasElement, buckets: readonly BucketStat[]): Chart<"bar", (number | null)[]> {
+    private upsertHourlyChart(chart: Chart<"bar" | "line", (number | null)[]> | null, canvas: HTMLCanvasElement, buckets: readonly BucketStat[]): Chart<"bar" | "line", (number | null)[]> {
         if (chart !== null) {
             chart.data.labels = buckets.map(b => b.label);
             chart.data.datasets[0].data = buckets.map(b => b.avgScore);
@@ -126,26 +126,33 @@ export class HabitsCharts {
             chart.update("none");
             return chart;
         } else {
-            return new Chart(canvas, {
+            return new Chart<"bar" | "line", (number | null)[]>(canvas, {
                 type: "bar",
                 data: {
                     labels: buckets.map(b => b.label),
                     datasets: [
                         {
+                            type: "line",
                             label: "Average Score",
                             data: buckets.map(b => b.avgScore),
                             borderColor: palette.blue.hex,
-                            backgroundColor: withAlpha(palette.blue.hex, 0.8),
-                            borderRadius: 4,
-                            yAxisID: "yScore"
+                            backgroundColor: withAlpha(palette.blue.hex, 0.15),
+                            borderWidth: 2,
+                            tension: 0.3,
+                            spanGaps: true,
+                            pointRadius: 3,
+                            yAxisID: "yScore",
+                            order: 0
                         },
                         {
+                            type: "bar",
                             label: "Count",
                             data: buckets.map(b => b.count),
                             borderColor: palette.overlay0.hex,
-                            backgroundColor: withAlpha(palette.overlay0.hex, 0.8),
+                            backgroundColor: withAlpha(palette.overlay0.hex, 0.3),
                             borderRadius: 4,
-                            yAxisID: "yCount"
+                            yAxisID: "yCount",
+                            order: 1
                         }
                     ]
                 },
@@ -184,8 +191,8 @@ export class HabitsCharts {
         this.weekdayChart = this.upsertHourlyChart(this.weekdayChart, this.weekdayCv, buckets);
     }
 
-    public updateSessionFatigue(buckets: readonly BucketStat[]){
-        if(this.fatigueChart !== null){
+    public updateSessionFatigue(buckets: readonly BucketStat[]) {
+        if (this.fatigueChart !== null) {
             this.fatigueChart.data.labels = buckets.map(b => `${b.label} (${b.count})`);
             this.fatigueChart.data.datasets[0].data = buckets.map(b => b.avgScore);
             this.fatigueChart.data.datasets[1].data = buckets.map(b => b.accuracyPctg);
@@ -235,7 +242,7 @@ export class HabitsCharts {
                             type: "linear",
                             beginAtZero: true,
                             max: 100,
-                            grid: {drawOnChartArea: false},
+                            grid: { drawOnChartArea: false },
                             position: "right",
                         }
                     },
