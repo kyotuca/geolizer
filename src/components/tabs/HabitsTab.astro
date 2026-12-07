@@ -1,5 +1,5 @@
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-    <div class="dashboard-card">
+<div class="grid grid-cols-1 lg:grid-cols-6 gap-6">
+    <div class="dashboard-card lg:col-span-3">
         <h3>Mistake Compass</h3>
         <div class="text-ctp-subtext0 text-sm m-2">
             Cardinal direction of the guess compared to the real point
@@ -37,13 +37,17 @@
         <div class="relative h-64 w-full">
             <canvas id="radarCanvas"></canvas>
         </div>
-        <div></div>
-        <div class="text-ctp-subtext0 text-sm m-2" id="radarBiasSummary">
-            You need at least 6 round with a directional error to calculate a
-            bias (- Found)
+        <div class="flex flex-col">
+            <div class="chip-ctp-red" id="radarBiasStrength">
+                --
+            </div>
+            <div class="text-ctp-subtext0 text-sm m-2" id="radarBiasSummary">
+                You need at least 6 round with a directional error to calculate
+                a bias (- Found)
+            </div>
         </div>
     </div>
-    <div class="dashboard-card">
+    <div class="dashboard-card lg:col-span-3">
         <h3>Performance by Continent</h3>
         <div class="relative h-56 w-full">
             <canvas id="continentCanvas"></canvas>
@@ -66,19 +70,19 @@
             </table>
         </div>
     </div>
-    <div class="dashboard-card">
+    <div class="dashboard-card lg:col-span-4">
         <h3>Performance by Hour</h3>
         <div class="relative h-64 w-full">
             <canvas id="hourCanvas"></canvas>
         </div>
     </div>
-    <div class="dashboard-card">
+    <div class="dashboard-card lg:col-span-2">
         <h3>Performance by Weekday</h3>
         <div class="relative h-64 w-full">
             <canvas id="weekdayCanvas"></canvas>
         </div>
     </div>
-    <div class="dashboard-card lg:col-span-2">
+    <div class="dashboard-card lg:col-span-6">
         <h3>Session Fatigue</h3>
         <div class="relative h-72 w-full">
             <canvas id="fatigueCanvas"></canvas>
