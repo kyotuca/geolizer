@@ -54,7 +54,7 @@
   background-color: color-mix(in srgb, var(--chip-color) 15%, transparent);
   color: var(--chip-color);
   border: 1px solid color-mix(in srgb, var(--chip-color) 35%, transparent);
-  @apply inline-flex items-center gap-1 px-3 py-2 rounded-full whitespace-nowrap;
+  @apply inline-flex items-center gap-1 p-0.5 rounded-full whitespace-nowrap w-fit min-w-24 justify-center text-sm;
 }
 
 :root{
