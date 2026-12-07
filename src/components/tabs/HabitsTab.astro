@@ -37,9 +37,17 @@
         <div class="relative h-64 w-full">
             <canvas id="radarCanvas"></canvas>
         </div>
-        <div class="flex flex-col">
-            <div class="chip-ctp-red" id="radarBiasStrength">
-                --
+        <div class="flex flex-col items-start bg-ctp-crust rounded-xl py-3 px-2 border-ctp-surface0 border">
+            <div class="flex items-center gap-2">
+                <span class="text-ctp-text text-sm">Bias Strength</span>
+                <div
+                    class="data-[level=none]:hidden data-[level=balanced]:chip-ctp-green
+                    data-[level=slight]:chip-ctp-peach data-[level=strong]:chip-ctp-red"
+                    data-level="none"
+                    id="radarBiasStrength"
+                >
+                    --
+                </div>
             </div>
             <div class="text-ctp-subtext0 text-sm m-2" id="radarBiasSummary">
                 You need at least 6 round with a directional error to calculate
@@ -117,6 +125,7 @@
     const radarSameCountry = document.getElementById("radarSameCountry");
     const radarBiasSummary = document.getElementById("radarBiasSummary");
     const continentTableBody = document.getElementById("continentTableBody");
+    const radarBiasStrength = document.getElementById("radarBiasStrength");
 
     if (
         !(radar instanceof HTMLCanvasElement) ||
@@ -127,7 +136,8 @@
         !(radarCountrySel instanceof HTMLSelectElement) ||
         !(radarSameCountry instanceof HTMLInputElement) ||
         !(radarBiasSummary instanceof HTMLElement) ||
-        !(continentTableBody instanceof HTMLElement)
+        !(continentTableBody instanceof HTMLElement) ||
+        !(radarBiasStrength instanceof HTMLElement)
     ) {
         throw new Error("element not found");
     }
@@ -173,12 +183,19 @@
         chart.updateCompassRadar(bias);
         if (bias.totalUsed < 6) {
             radarBiasSummary.textContent = `You need at least 6 rounds with a directional error to calculate a bias (${bias.totalUsed} rounds found)`;
+            radarBiasStrength.dataset.level = "none";
         } else if (bias.biasStrength === null || bias.biasStrength < 0.08) {
             radarBiasSummary.textContent = `Errors are well balanced across directions (${bias.totalUsed} rounds found)`;
+            radarBiasStrength.dataset.level = "balanced";
+            radarBiasStrength.textContent = "Balanced";
         } else {
             radarBiasSummary.textContent = `Of ${bias.totalUsed} rounds, \
             the ${bias.dominantSector} sector has ${bias.dominantPctg?.toFixed(1)}% of them.\
             Average Direction: ${bias.meanSector}`;
+            radarBiasStrength.textContent =
+                bias.biasStrength >= 0.2 ? "Strong" : "Slight";
+            radarBiasStrength.dataset.level =
+                bias.biasStrength >= 0.2 ? "strong" : "slight";
         }
     };
 
