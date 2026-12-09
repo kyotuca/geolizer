@@ -1,4 +1,6 @@
-import type { Continent } from "../types/geoguessr";
+import type { Continent, EnrichedRound } from "../types/geoguessr";
+import { countryLabel, countryToContinent } from "./geo";
+import { quantileSorted } from "./metrics";
 
 export interface ConfusionEntry {
     code: string;
@@ -34,4 +36,92 @@ export interface QuadrantThresholds {
     medianCount: number | null;
     medianRecall: number | null;
     medianScore: number | null;
+}
+
+interface CountryAcc {
+    count: number;
+    scoreSum: number;
+    truePositive: number;
+    falsePositive: number;
+    internalDistances: number[];
+    confusedWith: Map<string, number>;
+    mistakenFor: Map<string, number>
+}
+
+function getOrCreateAcc(map: Map<string, CountryAcc>, code: string): CountryAcc{
+    const existing = map.get(code); 
+    if(existing !== undefined ) {
+        return existing;
+    } else {
+        let newAcc = {
+            count: 0,
+            scoreSum: 0,
+            truePositive: 0,
+            falsePositive: 0,
+            internalDistances: [],
+            confusedWith: new Map(),
+            mistakenFor: new Map()
+        };
+        map.set(code, newAcc);
+        return newAcc;
+    }
+}
+
+function topConfusion(map: Map<string, number>, limit: number): ConfusionEntry[] {
+    return Array.from(map.entries())
+        .sort((a,b) => b[1] - a[1])
+        .slice(0, limit)
+        .map(([code, count]) => {return {code, name: countryLabel(code), count}});
+}
+
+function incrementMap(map: Map<string, number>, key: string){
+    let increment = map.get(key) ?? 0;
+    map.set(key, increment + 1);
+}
+
+export function computeCountryStats(rounds: readonly EnrichedRound[]): CountryStat[] {
+    const countryMap: Map<string, CountryAcc> = new Map();
+    const countryStats: CountryStat[] = [];
+    for(const r of rounds) {
+        const actual = r.roundCountryCode;
+        const guess = r.guessCountryCode;
+        if(actual !== null ) {
+            const accumulator = getOrCreateAcc(countryMap, actual);
+            accumulator.count += 1;
+            accumulator.scoreSum += r.roundScore;
+            if(r.isCorrectCountry) {
+                accumulator.truePositive += 1;
+                if(!r.isTimeout) accumulator.internalDistances.push(r.distanceKm);
+            } else if (guess !== null) {
+                incrementMap(accumulator.confusedWith, guess);
+            }
+        }
+        if(guess !== null && !r.isCorrectCountry) {
+            const accumulator = getOrCreateAcc(countryMap, guess);
+            accumulator.falsePositive += 1;
+            if(actual !== null) {
+                incrementMap(accumulator.mistakenFor, actual);
+            }
+        }
+    }
+    for (const [code, acc] of countryMap) {
+        if (acc.count === 0) {
+            continue;
+        }
+        acc.internalDistances.sort((a,b) => a - b);
+        countryStats.push({
+            code,
+            count: acc.count,
+            internalMedianKm: quantileSorted(acc.internalDistances, 0.5),
+            avgScore: acc.scoreSum / acc.count,
+            recallPctg: (acc.truePositive / acc.count) * 100,
+            precisionPctg: acc.truePositive + acc.falsePositive > 0 ?
+                (acc.truePositive/(acc.truePositive + acc.falsePositive)) * 100 : null,
+            name: countryLabel(code),
+            continent: countryToContinent(code),
+            topFalseNegatives: topConfusion(acc.confusedWith, 5),
+            topFalsePositives: topConfusion(acc.mistakenFor, 5)
+        })
+    }
+    return countryStats.sort((a,b) => b.count - a.count)
 }
