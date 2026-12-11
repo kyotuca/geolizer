@@ -48,9 +48,9 @@ interface CountryAcc {
     mistakenFor: Map<string, number>
 }
 
-function getOrCreateAcc(map: Map<string, CountryAcc>, code: string): CountryAcc{
-    const existing = map.get(code); 
-    if(existing !== undefined ) {
+function getOrCreateAcc(map: Map<string, CountryAcc>, code: string): CountryAcc {
+    const existing = map.get(code);
+    if (existing !== undefined) {
         return existing;
     } else {
         let newAcc = {
@@ -69,12 +69,12 @@ function getOrCreateAcc(map: Map<string, CountryAcc>, code: string): CountryAcc{
 
 function topConfusion(map: Map<string, number>, limit: number): ConfusionEntry[] {
     return Array.from(map.entries())
-        .sort((a,b) => b[1] - a[1])
+        .sort((a, b) => b[1] - a[1])
         .slice(0, limit)
-        .map(([code, count]) => {return {code, name: countryLabel(code), count}});
+        .map(([code, count]) => { return { code, name: countryLabel(code), count } });
 }
 
-function incrementMap(map: Map<string, number>, key: string){
+function incrementMap(map: Map<string, number>, key: string) {
     let increment = map.get(key) ?? 0;
     map.set(key, increment + 1);
 }
@@ -82,24 +82,24 @@ function incrementMap(map: Map<string, number>, key: string){
 export function computeCountryStats(rounds: readonly EnrichedRound[]): CountryStat[] {
     const countryMap: Map<string, CountryAcc> = new Map();
     const countryStats: CountryStat[] = [];
-    for(const r of rounds) {
+    for (const r of rounds) {
         const actual = r.roundCountryCode;
         const guess = r.guessCountryCode;
-        if(actual !== null ) {
+        if (actual !== null) {
             const accumulator = getOrCreateAcc(countryMap, actual);
             accumulator.count += 1;
             accumulator.scoreSum += r.roundScore;
-            if(r.isCorrectCountry) {
+            if (r.isCorrectCountry) {
                 accumulator.truePositive += 1;
-                if(!r.isTimeout) accumulator.internalDistances.push(r.distanceKm);
+                if (!r.isTimeout) accumulator.internalDistances.push(r.distanceKm);
             } else if (guess !== null) {
                 incrementMap(accumulator.confusedWith, guess);
             }
         }
-        if(guess !== null && !r.isCorrectCountry) {
+        if (actual !== null && guess !== null && !r.isCorrectCountry && !r.isTimeout) {
             const accumulator = getOrCreateAcc(countryMap, guess);
             accumulator.falsePositive += 1;
-            if(actual !== null) {
+            if (actual !== null) {
                 incrementMap(accumulator.mistakenFor, actual);
             }
         }
@@ -108,7 +108,7 @@ export function computeCountryStats(rounds: readonly EnrichedRound[]): CountrySt
         if (acc.count === 0) {
             continue;
         }
-        acc.internalDistances.sort((a,b) => a - b);
+        acc.internalDistances.sort((a, b) => a - b);
         countryStats.push({
             code,
             count: acc.count,
@@ -116,12 +116,18 @@ export function computeCountryStats(rounds: readonly EnrichedRound[]): CountrySt
             avgScore: acc.scoreSum / acc.count,
             recallPctg: (acc.truePositive / acc.count) * 100,
             precisionPctg: acc.truePositive + acc.falsePositive > 0 ?
-                (acc.truePositive/(acc.truePositive + acc.falsePositive)) * 100 : null,
+                (acc.truePositive / (acc.truePositive + acc.falsePositive)) * 100 : null,
             name: countryLabel(code),
             continent: countryToContinent(code),
             topFalseNegatives: topConfusion(acc.confusedWith, 5),
             topFalsePositives: topConfusion(acc.mistakenFor, 5)
         })
     }
-    return countryStats.sort((a,b) => b.count - a.count)
+    return countryStats.sort((a, b) => b.count - a.count)
+}
+
+export function computeTopMixups(rounds: readonly EnrichedRound[], limit: number = 15): MixupStat[] {
+    for (const r of rounds) {
+        if (r.co)
+    }
 }
