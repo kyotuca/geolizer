@@ -38,6 +38,9 @@ export interface QuadrantThresholds {
     medianScore: number | null;
 }
 
+export type QuadrantId = 'strength' | 'priority' | 'rare_gem' | 'low_priority';
+export type QuadrantMetric = 'score' | 'recall';
+
 interface CountryAcc {
     count: number;
     scoreSum: number;
@@ -201,4 +204,23 @@ export function computeQuadrantThresholds(stats: readonly CountryStat[], minRoun
         medianRecall: quantileSorted(recalls, 0.5),
         medianScore: quantileSorted(scores, 0.5),
     };
+}
+
+export function classifyQuadrant(stat: CountryStat,
+    thresholds: QuadrantThresholds,
+    metric: QuadrantMetric): QuadrantId | null {
+    const yThreshold = metric === 'recall' ? thresholds.medianRecall : thresholds.medianScore;
+    if (
+        stat.count < thresholds.minRounds
+        || thresholds.medianCount === null
+        || yThreshold === null
+    ) return null;
+
+    const yValue = metric === 'recall' ? stat.recallPctg : stat.avgScore;
+    const highFreq = stat.count >= thresholds.medianCount;
+    const highPerf = yValue >= yThreshold;
+    if (highFreq && highPerf) { return 'strength' }
+    if (highFreq && !highPerf) { return 'priority' }
+    if (!highFreq && highPerf) { return 'rare_gem' }
+    return 'low_priority'
 }
