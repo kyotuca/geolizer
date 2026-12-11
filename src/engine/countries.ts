@@ -48,7 +48,14 @@ interface CountryAcc {
     mistakenFor: Map<string, number>
 }
 
-function getOrCreateAcc(map: Map<string, CountryAcc>, code: string): CountryAcc {
+interface MixupAcc {
+    actualCode: string,
+    guessCode: string,
+    count: number,
+    scoreSum: number
+}
+
+function getOrCreateCountryAcc(map: Map<string, CountryAcc>, code: string): CountryAcc {
     const existing = map.get(code);
     if (existing !== undefined) {
         return existing;
@@ -86,7 +93,7 @@ export function computeCountryStats(rounds: readonly EnrichedRound[]): CountrySt
         const actual = r.roundCountryCode;
         const guess = r.guessCountryCode;
         if (actual !== null) {
-            const accumulator = getOrCreateAcc(countryMap, actual);
+            const accumulator = getOrCreateCountryAcc(countryMap, actual);
             accumulator.count += 1;
             accumulator.scoreSum += r.roundScore;
             if (r.isCorrectCountry) {
@@ -97,7 +104,7 @@ export function computeCountryStats(rounds: readonly EnrichedRound[]): CountrySt
             }
         }
         if (actual !== null && guess !== null && !r.isCorrectCountry && !r.isTimeout) {
-            const accumulator = getOrCreateAcc(countryMap, guess);
+            const accumulator = getOrCreateCountryAcc(countryMap, guess);
             accumulator.falsePositive += 1;
             if (actual !== null) {
                 incrementMap(accumulator.mistakenFor, actual);
