@@ -106,9 +106,7 @@ export function computeCountryStats(rounds: readonly EnrichedRound[]): CountrySt
         if (actual !== null && guess !== null && !r.isCorrectCountry && !r.isTimeout) {
             const accumulator = getOrCreateCountryAcc(countryMap, guess);
             accumulator.falsePositive += 1;
-            if (actual !== null) {
-                incrementMap(accumulator.mistakenFor, actual);
-            }
+            incrementMap(accumulator.mistakenFor, actual);
         }
     }
     for (const [code, acc] of countryMap) {
