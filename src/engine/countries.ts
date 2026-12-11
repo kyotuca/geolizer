@@ -1,5 +1,5 @@
 import type { Continent, EnrichedRound } from "../types/geoguessr";
-import { countryLabel, countryToContinent } from "./geo";
+import { countryCodeToName, countryLabel, countryToContinent } from "./geo";
 import { quantileSorted } from "./metrics";
 
 export interface ConfusionEntry {
@@ -38,6 +38,9 @@ export interface QuadrantThresholds {
     medianScore: number | null;
 }
 
+export type QuadrantId = 'strength' | 'priority' | 'rare_gem' | 'low_priority';
+export type QuadrantMetric = 'score' | 'recall';
+
 interface CountryAcc {
     count: number;
     scoreSum: number;
@@ -48,7 +51,14 @@ interface CountryAcc {
     mistakenFor: Map<string, number>
 }
 
-function getOrCreateAcc(map: Map<string, CountryAcc>, code: string): CountryAcc {
+interface MixupAcc {
+    actualCode: string,
+    guessCode: string,
+    count: number,
+    scoreSum: number
+}
+
+function getOrCreateCountryAcc(map: Map<string, CountryAcc>, code: string): CountryAcc {
     const existing = map.get(code);
     if (existing !== undefined) {
         return existing;
@@ -86,7 +96,7 @@ export function computeCountryStats(rounds: readonly EnrichedRound[]): CountrySt
         const actual = r.roundCountryCode;
         const guess = r.guessCountryCode;
         if (actual !== null) {
-            const accumulator = getOrCreateAcc(countryMap, actual);
+            const accumulator = getOrCreateCountryAcc(countryMap, actual);
             accumulator.count += 1;
             accumulator.scoreSum += r.roundScore;
             if (r.isCorrectCountry) {
@@ -97,11 +107,9 @@ export function computeCountryStats(rounds: readonly EnrichedRound[]): CountrySt
             }
         }
         if (actual !== null && guess !== null && !r.isCorrectCountry && !r.isTimeout) {
-            const accumulator = getOrCreateAcc(countryMap, guess);
+            const accumulator = getOrCreateCountryAcc(countryMap, guess);
             accumulator.falsePositive += 1;
-            if (actual !== null) {
-                incrementMap(accumulator.mistakenFor, actual);
-            }
+            incrementMap(accumulator.mistakenFor, actual);
         }
     }
     for (const [code, acc] of countryMap) {
@@ -126,3 +134,93 @@ export function computeCountryStats(rounds: readonly EnrichedRound[]): CountrySt
     return countryStats.sort((a, b) => b.count - a.count)
 }
 
+export function computeTopMixups(rounds: readonly EnrichedRound[], limit: number = 15): MixupStat[] {
+    const mixupMap: Map<string, MixupAcc> = new Map();
+    const mixupStats: MixupStat[] = [];
+    for (const r of rounds) {
+        const actual = r.roundCountryCode;
+        const guess = r.guessCountryCode;
+        const key = `${actual}>${guess}`
+        if (actual !== null && guess !== null && !r.isCorrectCountry && !r.isTimeout) {
+            let acc = mixupMap.get(key);
+            if (acc === undefined) {
+                acc = {
+                    actualCode: actual,
+                    guessCode: guess,
+                    count: 0,
+                    scoreSum: 0
+                }
+                mixupMap.set(key, acc);
+            }
+            acc.count += 1;
+            acc.scoreSum += r.roundScore;
+        }
+    }
+    for (const val of mixupMap.values()) {
+        const actualCode = val.actualCode;
+        const actualName = countryCodeToName(actualCode);
+        const guessedCode = val.guessCode;
+        const guessedName = countryCodeToName(guessedCode);
+        const count = val.count;
+        const avgScore = val.scoreSum / val.count;
+        const avgPointsLost = 5000 - avgScore;
+        mixupStats.push({
+            actualCode,
+            actualName,
+            guessedCode,
+            guessedName,
+            count,
+            avgScore,
+            avgPointsLost,
+        })
+    }
+
+    return mixupStats.sort((a, b) =>
+        b.count - a.count
+        || b.avgPointsLost - a.avgPointsLost
+        || a.actualCode.localeCompare(b.actualCode)
+        || a.guessedCode.localeCompare(b.guessedCode)
+    ).slice(0, Math.max(0, limit))
+}
+
+export function computeQuadrantThresholds(stats: readonly CountryStat[], minRounds: number = 5): QuadrantThresholds {
+    const eligible = stats.filter((s) => s.count >= minRounds);
+    if (eligible.length === 0) {
+        return {
+            minRounds,
+            medianCount: null,
+            medianRecall: null,
+            medianScore: null
+        };
+    }
+
+    const counts = eligible.map((s) => s.count).sort((a, b) => a - b);
+    const recalls = eligible.map((s) => s.recallPctg).sort((a, b) => a - b);
+    const scores = eligible.map((s) => s.avgScore).sort((a, b) => a - b);
+
+    return {
+        minRounds,
+        medianCount: quantileSorted(counts, 0.5),
+        medianRecall: quantileSorted(recalls, 0.5),
+        medianScore: quantileSorted(scores, 0.5),
+    };
+}
+
+export function classifyQuadrant(stat: CountryStat,
+    thresholds: QuadrantThresholds,
+    metric: QuadrantMetric): QuadrantId | null {
+    const yThreshold = metric === 'recall' ? thresholds.medianRecall : thresholds.medianScore;
+    if (
+        stat.count < thresholds.minRounds
+        || thresholds.medianCount === null
+        || yThreshold === null
+    ) return null;
+
+    const yValue = metric === 'recall' ? stat.recallPctg : stat.avgScore;
+    const highFreq = stat.count >= thresholds.medianCount;
+    const highPerf = yValue >= yThreshold;
+    if (highFreq && highPerf) { return 'strength' }
+    if (highFreq && !highPerf) { return 'priority' }
+    if (!highFreq && highPerf) { return 'rare_gem' }
+    return 'low_priority'
+}
