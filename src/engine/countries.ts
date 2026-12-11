@@ -179,3 +179,26 @@ export function computeTopMixups(rounds: readonly EnrichedRound[], limit: number
         || a.guessedCode.localeCompare(b.guessedCode)
     ).slice(0, Math.max(0, limit))
 }
+
+export function computeQuadrantThresholds(stats: readonly CountryStat[], minRounds: number = 5): QuadrantThresholds {
+    const eligible = stats.filter((s) => s.count >= minRounds);
+    if (eligible.length === 0) {
+        return {
+            minRounds,
+            medianCount: null,
+            medianRecall: null,
+            medianScore: null
+        };
+    }
+
+    const counts = eligible.map((s) => s.count).sort((a, b) => a - b);
+    const recalls = eligible.map((s) => s.recallPctg).sort((a, b) => a - b);
+    const scores = eligible.map((s) => s.avgScore).sort((a, b) => a - b);
+
+    return {
+        minRounds,
+        medianCount: quantileSorted(counts, 0.5),
+        medianRecall: quantileSorted(recalls, 0.5),
+        medianScore: quantileSorted(scores, 0.5),
+    };
+}
