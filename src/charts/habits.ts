@@ -18,8 +18,8 @@ export class HabitsCharts {
     private readonly fatigueCv: HTMLCanvasElement;
     private radarChart: Chart<"radar"> | null = null;
     private continentChart: Chart<"bar"> | null = null;
-    private hourChart: Chart<"bar" | "line", (number | null)[]> | null = null;
-    private weekdayChart: Chart<"bar" | "line", (number | null)[]> | null = null;
+    private hourChart: Chart<"bar", (number | null)[]> | null = null;
+    private weekdayChart: Chart<"bar", (number | null)[]> | null = null;
     private fatigueChart: Chart<"line", (number | null)[]> | null = null;
 
     constructor(charts: HabitsCanvases) {
@@ -118,7 +118,7 @@ export class HabitsCharts {
         }
     }
 
-    private upsertHourlyChart(chart: Chart<"bar" | "line", (number | null)[]> | null, canvas: HTMLCanvasElement, buckets: readonly BucketStat[]): Chart<"bar" | "line", (number | null)[]> {
+    private upsertHourlyChart(chart: Chart<"bar", (number | null)[]> | null, canvas: HTMLCanvasElement, buckets: readonly BucketStat[]): Chart<"bar", (number | null)[]> {
         if (chart !== null) {
             chart.data.labels = buckets.map(b => b.label);
             chart.data.datasets[0].data = buckets.map(b => b.avgScore);
