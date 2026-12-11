@@ -1,5 +1,5 @@
 import type { Continent, EnrichedRound } from "../types/geoguessr";
-import { countryLabel, countryToContinent } from "./geo";
+import { countryCodeToName, countryLabel, countryToContinent } from "./geo";
 import { quantileSorted } from "./metrics";
 
 export interface ConfusionEntry {
@@ -133,3 +133,51 @@ export function computeCountryStats(rounds: readonly EnrichedRound[]): CountrySt
     return countryStats.sort((a, b) => b.count - a.count)
 }
 
+export function computeTopMixups(rounds: readonly EnrichedRound[], limit: number = 15): MixupStat[] {
+    const mixupMap: Map<string, MixupAcc> = new Map();
+    const mixupStats: MixupStat[] = [];
+    for (const r of rounds) {
+        const actual = r.roundCountryCode;
+        const guess = r.guessCountryCode;
+        const key = `${actual}>${guess}`
+        if (actual !== null && guess !== null && !r.isCorrectCountry && !r.isTimeout) {
+            let acc = mixupMap.get(key);
+            if (acc === undefined) {
+                acc = {
+                    actualCode: actual,
+                    guessCode: guess,
+                    count: 0,
+                    scoreSum: 0
+                }
+            }
+            mixupMap.set(key, acc);
+            acc.count += 1;
+            acc.scoreSum += r.roundScore;
+        }
+    }
+    for (const val of mixupMap.values()) {
+        const actualCode = val.actualCode;
+        const actualName = countryCodeToName(actualCode);
+        const guessedCode = val.guessCode;
+        const guessedName = countryCodeToName(guessedCode);
+        const count = val.count;
+        const avgScore = val.scoreSum / val.count;
+        const avgPointsLost = 5000 - avgScore;
+        mixupStats.push({
+            actualCode,
+            actualName,
+            guessedCode,
+            guessedName,
+            count,
+            avgScore,
+            avgPointsLost,
+        })
+    }
+
+    return mixupStats.sort((a, b) =>
+        b.count - a.count
+        || b.avgPointsLost - a.avgPointsLost
+        || a.actualCode.localeCompare(b.actualCode)
+        || a.guessedCode.localeCompare(b.guessedCode)
+    ).slice(0, Math.max(0, limit))
+}
