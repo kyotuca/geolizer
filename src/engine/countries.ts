@@ -147,8 +147,8 @@ export function computeTopMixups(rounds: readonly EnrichedRound[], limit: number
                     count: 0,
                     scoreSum: 0
                 }
+                mixupMap.set(key, acc);
             }
-            mixupMap.set(key, acc);
             acc.count += 1;
             acc.scoreSum += r.roundScore;
         }
