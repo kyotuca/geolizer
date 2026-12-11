@@ -126,8 +126,3 @@ export function computeCountryStats(rounds: readonly EnrichedRound[]): CountrySt
     return countryStats.sort((a, b) => b.count - a.count)
 }
 
-export function computeTopMixups(rounds: readonly EnrichedRound[], limit: number = 15): MixupStat[] {
-    for (const r of rounds) {
-        if (r.co)
-    }
-}
