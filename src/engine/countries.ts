@@ -140,8 +140,8 @@ export function computeTopMixups(rounds: readonly EnrichedRound[], limit: number
     for (const r of rounds) {
         const actual = r.roundCountryCode;
         const guess = r.guessCountryCode;
-        const key = `${actual}>${guess}`
         if (actual !== null && guess !== null && !r.isCorrectCountry && !r.isTimeout) {
+            const key = `${actual}>${guess}`
             let acc = mixupMap.get(key);
             if (acc === undefined) {
                 acc = {
