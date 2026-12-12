@@ -1,5 +1,5 @@
 import type { Continent, EnrichedRound } from "../types/geoguessr";
-import { countryCodeToName, countryLabel, countryToContinent } from "./geo";
+import { countryLabel, countryToContinent } from "./geo";
 import { quantileSorted } from "./metrics";
 
 export interface ConfusionEntry {
