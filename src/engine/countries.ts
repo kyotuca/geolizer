@@ -158,9 +158,9 @@ export function computeTopMixups(rounds: readonly EnrichedRound[], limit: number
     }
     for (const val of mixupMap.values()) {
         const actualCode = val.actualCode;
-        const actualName = countryCodeToName(actualCode);
+        const actualName = countryLabel(actualCode);
         const guessedCode = val.guessCode;
-        const guessedName = countryCodeToName(guessedCode);
+        const guessedName = countryLabel(guessedCode);
         const count = val.count;
         const avgScore = val.scoreSum / val.count;
         const avgPointsLost = 5000 - avgScore;
