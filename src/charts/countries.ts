@@ -21,7 +21,7 @@ const QUADRANT_SERIES: readonly { id: QuadrantId; label: string; color: string }
 ];
 
 
-export class HabitsCharts {
+export class CountriesCharts {
   private readonly quadrantCv: HTMLCanvasElement;
   private readonly mixupsCv: HTMLCanvasElement;
   private quadrants: Chart<"scatter", QuadrantPoint[]> | null = null;
