@@ -102,7 +102,7 @@ export function computeCountryStats(rounds: readonly EnrichedRound[]): CountrySt
             if (r.isCorrectCountry) {
                 accumulator.truePositive += 1;
                 if (!r.isTimeout) accumulator.internalDistances.push(r.distanceKm);
-            } else if (guess !== null) {
+            } else if (guess !== null && !r.isTimeout) {
                 incrementMap(accumulator.confusedWith, guess);
             }
         }
