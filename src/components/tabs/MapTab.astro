@@ -1,0 +1,126 @@
+<div class="dashboard-card">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+            <h3>Vector Guess Map</h3>
+            <p class="text-ctp-subtext0 text-xs">
+                Click any actual location marker for details and Google Street View
+            </p>
+        </div>
+        <span id="mapRoundCount" class="font-mono tabular-nums text-xs text-ctp-subtext0">
+            Showing 0 / 0 rounds
+        </span>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+        <div id="mapFilterChips" class="flex flex-wrap items-center gap-1.5">
+            <button type="button" class="mode-chip text-xs py-1" data-mode="all" data-active="true">
+                All
+            </button>
+            <button type="button" class="mode-chip text-xs py-1" data-mode="wrong_country" data-active="false">
+                Wrong country
+            </button>
+            <button type="button" class="mode-chip text-xs py-1" data-mode="five_k" data-active="false">
+                5K
+            </button>
+            <button type="button" class="mode-chip text-xs py-1" data-mode="blunder" data-active="false">
+                Blunder &lt; 1000
+            </button>
+        </div>
+
+        <select
+            id="mapCountrySelect"
+            class="bg-ctp-crust border border-ctp-surface0 rounded-xl px-2.5 py-1 text-xs text-ctp-text"
+        >
+            <option value="">All countries</option>
+        </select>
+
+        <div class="flex items-center border gap-2 bg-ctp-crust rounded-2xl text-xs border-ctp-surface0 px-3 py-1">
+            <label class="inline-flex cursor-pointer items-center gap-2.5 select-none">
+                <input type="checkbox" id="mapShowLines" class="peer sr-only" checked />
+                <span
+                    class="relative h-5 w-9 rounded-full bg-ctp-surface0 transition after:absolute after:top-0.5
+                    after:left-0.5 after:h-4 after:w-4 after:rounded-full after:bg-ctp-overlay0
+                    after:transition-transform after:content-[''] peer-checked:bg-ctp-mauve
+                    peer-checked:after:translate-x-4 peer-checked:after:bg-ctp-crust"
+                ></span>
+                <span class="text-ctp-subtext0">Show lines</span>
+            </label>
+        </div>
+
+        <select
+            id="mapLimitSelect"
+            class="bg-ctp-crust border border-ctp-surface0 rounded-xl px-2.5 py-1 text-xs text-ctp-text"
+        >
+            <option value="250">Latest 250</option>
+            <option value="500" selected>Latest 500</option>
+            <option value="1500">Latest 1500</option>
+            <option value="0">All rounds</option>
+        </select>
+
+        <select
+            id="mapBasemapSelect"
+            class="bg-ctp-crust border border-ctp-surface0 rounded-xl px-2.5 py-1 text-xs text-ctp-text"
+        >
+            <option value="esri-dark" selected>Esri Dark Gray</option>
+            <option value="esri-street">Esri Street</option>
+            <option value="esri-satellite">Esri Satellite</option>
+            <option value="carto-dark">CARTO Dark Matter</option>
+            <option value="carto-voyager">CARTO Voyager</option>
+            <option value="carto-positron">CARTO Positron</option>
+        </select>
+
+        <button
+            type="button"
+            id="mapFitBoundsBtn"
+            class="ml-auto rounded-xl border border-ctp-surface0 bg-ctp-crust px-3 py-1 text-xs text-ctp-text hover:border-ctp-mauve transition cursor-pointer"
+        >
+            Fit bounds
+        </button>
+    </div>
+
+    <div
+        id="mapCartoKeyRow"
+        data-visible="false"
+        class="data-[visible=false]:hidden flex flex-wrap items-center gap-2 rounded-xl border border-ctp-surface0 bg-ctp-crust px-3 py-2 text-xs"
+    >
+        <label for="mapCartoKeyInput" class="text-ctp-subtext0">
+            Optional CARTO API key (saved locally only):
+        </label>
+        <input
+            type="password"
+            id="mapCartoKeyInput"
+            placeholder="Leave empty for public basemaps"
+            class="bg-ctp-mantle border border-ctp-surface0 rounded-lg px-2.5 py-1 text-xs text-ctp-text placeholder:text-ctp-overlay0 focus:outline-none focus:border-ctp-mauve w-60"
+        />
+        <button
+            type="button"
+            id="mapCartoKeySave"
+            class="rounded-lg border border-ctp-surface1 bg-ctp-surface0 px-2.5 py-1 text-xs text-ctp-text hover:border-ctp-mauve transition cursor-pointer"
+        >
+            Apply
+        </button>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-4 text-xs text-ctp-subtext0">
+        <span class="inline-flex items-center gap-1.5">
+            <span class="h-2.5 w-2.5 rounded-full bg-ctp-green"></span>5K
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+            <span class="h-2.5 w-2.5 rounded-full bg-ctp-blue"></span>Correct country
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+            <span class="h-2.5 w-2.5 rounded-full bg-ctp-peach"></span>Wrong country
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+            <span class="h-2.5 w-2.5 rounded-full bg-ctp-red"></span>Blunder (&lt; 1000)
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+            <span class="h-2 w-2 rounded-full bg-ctp-overlay2"></span>Guess point
+        </span>
+    </div>
+
+    <div
+        id="guessMap"
+        class="relative isolate z-0 h-[32rem] lg:h-[40rem] w-full rounded-xl overflow-hidden border border-ctp-surface0 bg-ctp-crust"
+    ></div>
+</div>
