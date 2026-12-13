@@ -69,3 +69,44 @@
 :root{
   color-scheme: dark;
 }
+
+.leaflet-container {
+  background: var(--color-ctp-crust);
+  font-family: var(--font-sans);
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--color-ctp-mantle);
+  color: var(--color-ctp-text);
+  border: 1px solid var(--color-ctp-surface1);
+  box-shadow: 0 10px 25px rgb(17 17 27 / 0.65);
+}
+
+.leaflet-popup-close-button {
+  color: var(--color-ctp-subtext0) !important;
+}
+
+.leaflet-popup-close-button:hover {
+  color: var(--color-ctp-text) !important;
+}
+
+.leaflet-bar a {
+  background-color: var(--color-ctp-mantle);
+  color: var(--color-ctp-text);
+  border-bottom-color: var(--color-ctp-surface0);
+}
+
+.leaflet-bar a:hover {
+  background-color: var(--color-ctp-surface0);
+  color: var(--color-ctp-mauve);
+}
+
+.leaflet-control-attribution {
+  background: color-mix(in srgb, var(--color-ctp-crust) 82%, transparent) !important;
+  color: var(--color-ctp-subtext0) !important;
+}
+
+.leaflet-control-attribution a {
+  color: var(--color-ctp-blue) !important;
+}
