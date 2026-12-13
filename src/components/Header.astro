@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import GithubIcon from "../assets/github.svg";
 
 interface Props {
   subtitle?: string;
@@ -9,7 +10,7 @@ const { subtitle } = Astro.props;
 ---
 
 <header
-  class="sticky top-0 flex flex-wrap items-center justify-between
+  class="sticky top-0 flex flex-wrap items-center
   gap-4 border-b border-ctp-surface0 bg-ctp-mantle px-6 py-3.5 backdrop-blur-md z-30"
 >
   <div class="flex items-baseline gap-3 cursor-pointer">
@@ -17,19 +18,20 @@ const { subtitle } = Astro.props;
       id="title"
       class="text-lg font-bold tracking-tight text-ctp-mauve font-display"
     >
-      GeoLizer
+    <a href="/"> GeoLizer</a>
     </h1>
     {subtitle && (
       <span class="hidden text-sm text-ctp-subtext0 sm:inline">{subtitle}</span>
     )}
   </div>
-  <slot />
+  <nav class="flex items-center gap-5 text-sm text-ctp-subtext0 border-l border-ctp-surface0 px-10">
+    <a href="/how-to" class="hover:text-ctp-mauve transition">How To</a>
+    <a href="/faq" class="hover:text-ctp-mauve transition">FAQ</a>
+  </nav>
+  <div class="ml-auto flex items-center gap-3">
+    <slot />
+    <a href="https://github.com/kyotuca/geolizer" target="_blank" rel="noopener noreferrer" aria-label="View source on Github">
+      <GithubIcon class="w-5 h-5" aria-hidden="true" />
+    </a>
+  </div>
 </header>
-
-<script>
-  const title = document.getElementById("title");
-  if (title === null) throw new Error("error!");
-  title.addEventListener("click", () => {
-    window.location.reload();
-  });
-</script>

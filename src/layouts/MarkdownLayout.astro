@@ -1,0 +1,46 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Layout from "./Layout.astro";
+
+interface Props {
+  frontmatter?: {
+    title?: string;
+    description?: string;
+  };
+}
+
+const { frontmatter } = Astro.props;
+const title = frontmatter?.title;
+const pageTitle = title ? `${title} — GeoLizer` : "GeoLizer";
+---
+
+<Layout title={pageTitle}>
+  <Header />
+  <main class="flex-1 px-4 py-8 sm:px-6">
+    <div class="mx-auto max-w-3xl flex flex-col gap-5">
+      <a
+        href="/"
+        class="inline-flex w-fit items-center gap-1.5 text-sm text-ctp-subtext0 hover:text-ctp-mauve transition"
+      >
+        &larr; Back to GeoLizer
+      </a>
+
+      <article
+        class="rounded-2xl border border-ctp-surface1 bg-ctp-mantle p-6 sm:p-8 shadow-xl shadow-ctp-crust/40
+          prose prose-invert max-w-none
+          prose-headings:font-display prose-h1:text-ctp-mauve prose-h2:text-ctp-lavender prose-h3:text-ctp-text
+          prose-p:text-ctp-subtext1 prose-li:text-ctp-subtext1 prose-strong:text-ctp-text
+          prose-a:text-ctp-blue hover:prose-a:text-ctp-mauve prose-a:underline-offset-3
+          prose-code:font-mono prose-code:text-ctp-green prose-code:bg-ctp-crust prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:before:content-none prose-code:after:content-none
+          prose-pre:bg-ctp-crust prose-pre:border prose-pre:border-ctp-surface0 prose-pre:rounded-xl
+          prose-blockquote:border-ctp-mauve prose-blockquote:text-ctp-subtext0
+          prose-hr:border-ctp-surface0 prose-img:rounded-xl prose-img:border prose-img:border-ctp-surface0"
+      >
+        {title && <h1>{title}</h1>}
+        <slot />
+      </article>
+    </div>
+  </main>
+  <Footer/>
+</Layout>
