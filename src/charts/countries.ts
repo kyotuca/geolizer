@@ -73,7 +73,6 @@ export class CountriesCharts {
         ctx.fillStyle = withAlpha(palette.overlay0.hex, 0.05);
         ctx.fillRect(left, py, px - left, bottom - py);
 
-        // Linee mediane tratteggiate
         ctx.strokeStyle = palette.overlay1.hex;
         ctx.lineWidth = 1;
         ctx.setLineDash([5, 5]);
@@ -224,6 +223,84 @@ export class CountriesCharts {
         },
       },
       plugins: [this.createQuadrantPlugin()],
+    });
+  }
+
+  public updateMixups(mixups: readonly MixupStat[]) {
+    this.currentMixups = mixups;
+
+    const labels = mixups.map((m) => `${m.actualName} → ${m.guessedName}`);
+    const counts = mixups.map((m) => m.count);
+
+    if (this.mixups !== null) {
+      this.mixups.data.labels = labels;
+      this.mixups.data.datasets[0].data = counts;
+      this.mixups.update("none");
+      return;
+    }
+
+    this.mixups = new Chart(this.mixupsCv, {
+      type: "bar",
+      data: {
+        labels,
+        datasets: [
+          {
+            label: "Mistakes",
+            data: counts,
+            borderColor: palette.peach.hex,
+            backgroundColor: withAlpha(palette.peach.hex, 0.8),
+            borderRadius: 4,
+          },
+        ],
+      },
+      options: {
+        indexAxis: "y",
+        onClick: (_event, elements) => {
+          if (elements.length === 0) return;
+          const m = this.currentMixups[elements[0].index];
+          if (m) {
+            this.onSelectCountry?.(m.actualCode);
+          }
+        },
+        onHover: (_event, elements, chart) => {
+          chart.canvas.style.cursor = elements.length > 0 ? "pointer" : "default";
+        },
+        plugins: {
+          legend: {
+            display: false,
+          },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => {
+                const m = this.currentMixups[ctx.dataIndex];
+                if (!m) return "";
+                return [
+                  `Mistakes: ${m.count}`,
+                  `Avg points lost: ${Math.round(m.avgPointsLost)}`,
+                  `Avg score: ${Math.round(m.avgScore)}`,
+                ];
+              },
+            },
+          },
+        },
+        scales: {
+          x: {
+            beginAtZero: true,
+            ticks: {
+              precision: 0,
+            },
+            title: {
+              display: true,
+              text: "Mistakes",
+            },
+          },
+          y: {
+            ticks: {
+              autoSkip: false,
+            },
+          },
+        },
+      },
     });
   }
 }
