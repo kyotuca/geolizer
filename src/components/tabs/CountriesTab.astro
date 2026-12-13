@@ -1,0 +1,519 @@
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="dashboard-card">
+        <h3>Study Priority Quadrant</h3>
+        <p class="text-ctp-subtext0 text-xs">Volume vs Performance</p>
+        <div class="flex flex-wrap items-center justify-between gap-2" id="quadrantMetricChips">
+            <button type="button" class="mode-chip" data-metric="recall" data-active="true" >
+                Recall
+            </button>
+            <button type="button" class="mode-chip" data-metric="score" data-active="false">Score</button>
+            <select id="quadrantMinRounds" class="bg-ctp-crust border border-ctp-surface0 pr-10 pl-1 pt-1 pb-1 rounded-xl ml-auto">
+                <option value="3">Min 3 rounds</option>
+                <option value="5" selected>Min 5 rounds</option>
+                <option value="10">Min 10 rounds</option>
+                <option value="20">Min 20 rounds</option>
+            </select>
+        </div>
+        <div class="relative h-80 w-full">
+            <canvas id="quadrantCanvas"/>
+        </div>
+    </div>
+    <div class="dashboard-card">
+        <h3>Top 15 Country Mixups</h3>
+        <p class="text-ctp-subtext0 text-xs">Actual → Guessed &bull; Click a bar to inspect.</p>
+        <div class="relative h-80 w-full">
+            <canvas id="mixupCanvas"/>
+        </div>
+    </div>
+    <div class="dashboard-card lg:col-span-2">
+        <h3>Country Inspector</h3>
+        <div id="countryInspector" class="group" data-selected="false">
+            <div class="group-data-[selected=true]:hidden py-6 text-center text-sm text-ctp-subtext0">
+                Click a country in the scatter plot, mixup chart or table to inspect it.
+            </div>
+            <div class="group-data-[selected=false]:hidden flex flex-col gap-4">
+                <div class="flex flex-wrap items-center gap-3">
+                    <div id="inspName" class="text-lg font-bold text-ctp-text"/>
+                    <div id="inspCode" class="font-mono text-xs uppercase text-ctp-subtext0 bg-ctp-crust
+                         border border-ctp-surface0 rounded px-1.5 py-0.5"/>
+                    <div id="inspContinent" class="text-xs text-ctp-subtext0"/>
+                    <div id="inspCount" class="font-mono tabular-nums text-xs text-ctp-subtext0"/>
+                    <div
+                        class="data-[quadrant=none]:hidden data-[quadrant=strength]:chip-ctp-green
+                        data-[quadrant=priority]:chip-ctp-red data-[quadrant=rare_gem]:chip-ctp-blue
+                        data-[quadrant=low_priority]:chip-ctp-overlay1"
+                        data-quadrant="none"
+                        id="inspQuadrant"
+                    />
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="content-box">
+                        <div class="text-xs text-ctp-subtext0">Recall</div>
+                        <div class="font-mono tabular-nums text-base font-bold text-ctp-text" id="inspRecall"/>
+                    </div>
+                    <div class="content-box">
+                        <div class="text-xs text-ctp-subtext0">Precision</div>
+                        <div class="font-mono tabular-nums text-base font-bold text-ctp-text" id="inspPrecision"/>
+                    </div>
+                    <div class="content-box">
+                        <div class="text-xs text-ctp-subtext0">Avg Score</div>
+                        <div class="font-mono tabular-nums text-base font-bold text-ctp-text" id="inspAvgScore"/>
+                    </div>
+                    <div class="content-box">
+                        <div class="text-xs text-ctp-subtext0">Internal Med. Dist.</div>
+                        <div class="font-mono tabular-nums text-base font-bold text-ctp-text" id="inspInternalDist"/>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-ctp-crust border border-ctp-surface0 rounded-xl p-3">
+                        <p class="text-xs font-semibold text-ctp-subtext0 mb-2">Top 5 False Negatives &bull; You guessed instead</p>
+                        <ul id="inspFalseNegatives" class="flex flex-col gap-1.5 text-xs"/>
+                    </div>
+                    <div class="bg-ctp-crust border border-ctp-surface0 rounded-xl p-3">
+                        <p class="text-xs font-semibold text-ctp-subtext0 mb-2">Top 5 False Positives &bull; You guessed it but it was</p>
+                        <ul id="inspFalsePositives" class="flex flex-col gap-1.5 text-xs"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="dashboard-card lg:col-span-2">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+                <h3>All Countries</h3>
+                <span id="countriesTableCount" class="font-mono text-xs text-ctp-subtext0"></span>
+            </div>
+            <input type="search" id="countrySearch" placeholder="Search country or code..."
+                class="bg-ctp-crust border border-ctp-surface0 rounded-xl px-3 py-1.5 text-sm text-ctp-text 
+                placeholder:text-ctp-overlay0 focus:outline-none focus:border-ctp-mauve w-full sm:w-64"
+            />
+        </div>
+        <div class="overflow-x-auto max-h-96 overflow-y-auto">
+            <table class="w-full text-xs text-left">
+                <thead id="countriesTableHead" class="sticky top-0 bg-ctp-mantle">
+                    <tr class="text-ctp-subtext0 border-b border-ctp-surface0">
+                        <th class="table-clickable-header" data-sort="name" data-dir="none">Country</th>
+                        <th class="table-clickable-header" data-sort="count" data-dir="desc">Rounds</th>
+                        <th class="table-clickable-header" data-sort="avgScore" data-dir="none">Avg. Score</th>
+                        <th class="table-clickable-header" data-sort="recallPctg" data-dir="none">Recall</th>
+                        <th class="table-clickable-header" data-sort="precisionPctg" data-dir="none">Precision</th>
+                        <th class="table-clickable-header" data-sort="internalMedianKm" data-dir="none">Internal Med. Dist.</th>
+                    </tr>
+                </thead>
+                <tbody id="countriesTableBody" class="font-mono tabular-nums divide-y divide-ctp-surface0"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    import { CountriesCharts } from "../../charts/countries";
+    import {
+        classifyQuadrant,
+        computeCountryStats,
+        computeQuadrantThresholds,
+        computeTopMixups,
+        type ConfusionEntry,
+        type CountryStat,
+        type QuadrantId,
+        type QuadrantMetric,
+        type QuadrantThresholds,
+    } from "../../engine/countries";
+    import {
+        $activeTab,
+        $enrichedRounds,
+        $filteredRounds,
+    } from "../../state/store";
+
+    type SortKey =
+        | "name"
+        | "count"
+        | "avgScore"
+        | "recallPctg"
+        | "precisionPctg"
+        | "internalMedianKm";
+
+    const QUADRANT_LABELS: Record<QuadrantId, string> = {
+        strength: "Strength",
+        priority: "Study Priority",
+        rare_gem: "Rare Gem",
+        low_priority: "Low Priority",
+    };
+
+    const quadrantCanvas = document.getElementById("quadrantCanvas");
+    const mixupCanvas = document.getElementById("mixupCanvas");
+    const quadrantMetricChips = document.getElementById("quadrantMetricChips");
+    const quadrantMinRounds = document.getElementById("quadrantMinRounds");
+
+    const countryInspector = document.getElementById("countryInspector");
+    const inspName = document.getElementById("inspName");
+    const inspCode = document.getElementById("inspCode");
+    const inspContinent = document.getElementById("inspContinent");
+    const inspCount = document.getElementById("inspCount");
+    const inspQuadrant = document.getElementById("inspQuadrant");
+    const inspRecall = document.getElementById("inspRecall");
+    const inspPrecision = document.getElementById("inspPrecision");
+    const inspAvgScore = document.getElementById("inspAvgScore");
+    const inspInternalDist = document.getElementById("inspInternalDist");
+    const inspFalseNegatives = document.getElementById("inspFalseNegatives");
+    const inspFalsePositives = document.getElementById("inspFalsePositives");
+
+    const countriesTableCount = document.getElementById("countriesTableCount");
+    const countrySearch = document.getElementById("countrySearch");
+    const countriesTableHead = document.getElementById("countriesTableHead");
+    const countriesTableBody = document.getElementById("countriesTableBody");
+
+    if (
+        !(quadrantCanvas instanceof HTMLCanvasElement) ||
+        !(mixupCanvas instanceof HTMLCanvasElement) ||
+        !(quadrantMetricChips instanceof HTMLElement) ||
+        !(quadrantMinRounds instanceof HTMLSelectElement) ||
+        !(countryInspector instanceof HTMLElement) ||
+        !(inspName instanceof HTMLElement) ||
+        !(inspCode instanceof HTMLElement) ||
+        !(inspContinent instanceof HTMLElement) ||
+        !(inspCount instanceof HTMLElement) ||
+        !(inspQuadrant instanceof HTMLElement) ||
+        !(inspRecall instanceof HTMLElement) ||
+        !(inspPrecision instanceof HTMLElement) ||
+        !(inspAvgScore instanceof HTMLElement) ||
+        !(inspInternalDist instanceof HTMLElement) ||
+        !(inspFalseNegatives instanceof HTMLElement) ||
+        !(inspFalsePositives instanceof HTMLElement) ||
+        !(countriesTableCount instanceof HTMLElement) ||
+        !(countrySearch instanceof HTMLInputElement) ||
+        !(countriesTableHead instanceof HTMLElement) ||
+        !(countriesTableBody instanceof HTMLElement)
+    ) {
+        throw new Error("CountriesTab: missing required DOM element");
+    }
+
+    let currentStats: CountryStat[] = [];
+    let currentThresholds: QuadrantThresholds = {
+        minRounds: 5,
+        medianCount: null,
+        medianRecall: null,
+        medianScore: null,
+    };
+    let metric: QuadrantMetric = "recall";
+    let minRounds = Number(quadrantMinRounds.value) || 5;
+    let selectedCode: string | null = null;
+    let searchQuery = "";
+    let sortKey: SortKey = "count";
+    let sortDir: "asc" | "desc" = "desc";
+    let isDirty = true;
+
+    const metricButtons = quadrantMetricChips.querySelectorAll<HTMLButtonElement>(
+        "button[data-metric]",
+    );
+    const sortHeaders = countriesTableHead.querySelectorAll<HTMLElement>(
+        "th[data-sort]",
+    );
+
+    const charts = new CountriesCharts(
+        { quadrant: quadrantCanvas, mixups: mixupCanvas },
+        (code) => selectCountry(code),
+    );
+
+    const isQuadrantMetric = (v: string | undefined): v is QuadrantMetric =>
+        v === "recall" || v === "score";
+
+    const isSortKey = (v: string | undefined): v is SortKey =>
+        v === "name" ||
+        v === "count" ||
+        v === "avgScore" ||
+        v === "recallPctg" ||
+        v === "precisionPctg" ||
+        v === "internalMedianKm";
+
+    const formatDist = (km: number | null): string => {
+        if (km === null) return "—";
+        return km < 10 ? `${km.toFixed(1)} km` : `${Math.round(km)} km`;
+    };
+
+    const renderConfusionList = (
+        ul: HTMLElement,
+        entries: readonly ConfusionEntry[],
+        emptyText: string,
+    ) => {
+        if (entries.length === 0) {
+            const li = document.createElement("li");
+            li.className = "text-ctp-overlay0 italic";
+            li.textContent = emptyText;
+            ul.replaceChildren(li);
+            return;
+        }
+
+        const items = entries.map((e) => {
+            const li = document.createElement("li");
+            li.className =
+                "flex items-center justify-between gap-2 rounded px-1.5 py-0.5 hover:bg-ctp-surface0/40 cursor-pointer";
+            li.dataset.country = e.code;
+
+            const nameSpan = document.createElement("span");
+            nameSpan.className = "text-ctp-text truncate";
+            nameSpan.textContent = `${e.name} (${e.code.toUpperCase()})`;
+
+            const countSpan = document.createElement("span");
+            countSpan.className =
+                "font-mono tabular-nums text-ctp-subtext0 shrink-0";
+            countSpan.textContent = `${e.count}×`;
+
+            li.append(nameSpan, countSpan);
+            return li;
+        });
+
+        ul.replaceChildren(...items);
+    };
+
+    const renderInspector = () => {
+        const stat =
+            selectedCode !== null
+                ? (currentStats.find((s) => s.code === selectedCode) ?? null)
+                : null;
+
+        if (stat === null) {
+            countryInspector.dataset.selected = "false";
+            return;
+        }
+
+        countryInspector.dataset.selected = "true";
+        inspName.textContent = stat.name;
+        inspCode.textContent = stat.code.toUpperCase();
+        inspContinent.textContent = stat.continent;
+        inspCount.textContent = `${stat.count} ${stat.count === 1 ? "round" : "rounds"}`;
+
+        const q = classifyQuadrant(stat, currentThresholds, metric);
+        if (q === null) {
+            inspQuadrant.dataset.quadrant = "none";
+            inspQuadrant.textContent = "";
+        } else {
+            inspQuadrant.dataset.quadrant = q;
+            inspQuadrant.textContent = QUADRANT_LABELS[q];
+        }
+
+        inspRecall.textContent = `${stat.recallPctg.toFixed(1)}%`;
+        inspPrecision.textContent =
+            stat.precisionPctg !== null
+                ? `${stat.precisionPctg.toFixed(1)}%`
+                : "—";
+        inspAvgScore.textContent = `${Math.round(stat.avgScore)}`;
+        inspInternalDist.textContent = formatDist(stat.internalMedianKm);
+
+        renderConfusionList(
+            inspFalseNegatives,
+            stat.topFalseNegatives,
+            "No false negatives recorded",
+        );
+        renderConfusionList(
+            inspFalsePositives,
+            stat.topFalsePositives,
+            "No false positives recorded",
+        );
+    };
+
+    const syncTableSelection = () => {
+        for (const child of countriesTableBody.children) {
+            if (child instanceof HTMLElement) {
+                child.dataset.selected = String(
+                    child.dataset.country === selectedCode,
+                );
+            }
+        }
+    };
+
+    const renderTable = () => {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered =
+            q === ""
+                ? [...currentStats]
+                : currentStats.filter(
+                      (s) =>
+                          s.name.toLowerCase().includes(q) ||
+                          s.code.toLowerCase().includes(q),
+                  );
+
+        const dir = sortDir === "asc" ? 1 : -1;
+        filtered.sort((a, b) => {
+            if (sortKey === "name") {
+                return a.name.localeCompare(b.name) * dir;
+            }
+            const va = a[sortKey];
+            const vb = b[sortKey];
+            if (va === null && vb === null) {
+                return a.name.localeCompare(b.name);
+            }
+            if (va === null) return 1;
+            if (vb === null) return -1;
+            return (va - vb) * dir || a.name.localeCompare(b.name);
+        });
+
+        countriesTableCount.textContent =
+            q === ""
+                ? `${currentStats.length} countries`
+                : `${filtered.length} / ${currentStats.length} countries`;
+
+        const rows = filtered.map((s) => {
+            const tr = document.createElement("tr");
+            tr.dataset.country = s.code;
+            tr.dataset.selected = String(s.code === selectedCode);
+            tr.className =
+                "cursor-pointer hover:bg-ctp-surface0/40 data-[selected=true]:bg-ctp-mauve/15";
+
+            const cells: { text: string; extraClass?: string }[] = [
+                {
+                    text: `${s.name} (${s.code.toUpperCase()})`,
+                    extraClass: "font-sans text-ctp-text",
+                },
+                { text: `${s.count}` },
+                { text: `${Math.round(s.avgScore)}` },
+                { text: `${s.recallPctg.toFixed(1)}%` },
+                {
+                    text:
+                        s.precisionPctg !== null
+                            ? `${s.precisionPctg.toFixed(1)}%`
+                            : "—",
+                },
+                { text: formatDist(s.internalMedianKm) },
+            ];
+
+            for (const cell of cells) {
+                const td = document.createElement("td");
+                td.className = cell.extraClass
+                    ? `py-1.5 px-2 ${cell.extraClass}`
+                    : "py-1.5 px-2";
+                td.textContent = cell.text;
+                tr.appendChild(td);
+            }
+
+            return tr;
+        });
+
+        countriesTableBody.replaceChildren(...rows);
+
+        for (const th of sortHeaders) {
+            th.dataset.dir = th.dataset.sort === sortKey ? sortDir : "none";
+        }
+    };
+
+    const selectCountry = (code: string) => {
+        if (!currentStats.some((s) => s.code === code)) return;
+        selectedCode = code;
+        renderInspector();
+        charts.updateQuadrant(currentStats, currentThresholds, metric, selectedCode);
+        syncTableSelection();
+    };
+
+    const render = () => {
+        if ($enrichedRounds.get().length === 0) return;
+
+        const filtered = $filteredRounds.get();
+        currentStats = computeCountryStats(filtered);
+        currentThresholds = computeQuadrantThresholds(currentStats, minRounds);
+        const mixups = computeTopMixups(filtered, 15);
+
+        if (
+            selectedCode !== null &&
+            !currentStats.some((s) => s.code === selectedCode)
+        ) {
+            selectedCode = null;
+        }
+
+        charts.updateQuadrant(
+            currentStats,
+            currentThresholds,
+            metric,
+            selectedCode,
+        );
+        charts.updateMixups(mixups);
+        renderInspector();
+        renderTable();
+        isDirty = false;
+    };
+
+    $filteredRounds.subscribe(() => {
+        isDirty = true;
+        if ($activeTab.get() === "countries") {
+            requestAnimationFrame(render);
+        }
+    });
+
+    $activeTab.subscribe((tab) => {
+        if (tab === "countries" && isDirty) {
+            requestAnimationFrame(render);
+        }
+    });
+
+    quadrantMetricChips.addEventListener("click", (event) => {
+        if (!(event.target instanceof Element)) return;
+        const btn = event.target.closest<HTMLButtonElement>(
+            "button[data-metric]",
+        );
+        if (btn === null || !isQuadrantMetric(btn.dataset.metric)) return;
+        if (btn.dataset.metric === metric) return;
+
+        metric = btn.dataset.metric;
+        for (const b of metricButtons) {
+            b.dataset.active = String(b.dataset.metric === metric);
+        }
+        charts.updateQuadrant(
+            currentStats,
+            currentThresholds,
+            metric,
+            selectedCode,
+        );
+        renderInspector();
+    });
+
+    quadrantMinRounds.addEventListener("change", () => {
+        const parsed = Number(quadrantMinRounds.value);
+        minRounds = Number.isFinite(parsed) && parsed > 0 ? parsed : 5;
+        currentThresholds = computeQuadrantThresholds(currentStats, minRounds);
+        charts.updateQuadrant(
+            currentStats,
+            currentThresholds,
+            metric,
+            selectedCode,
+        );
+        renderInspector();
+    });
+
+    countrySearch.addEventListener("input", () => {
+        searchQuery = countrySearch.value;
+        renderTable();
+    });
+
+    countriesTableHead.addEventListener("click", (event) => {
+        if (!(event.target instanceof Element)) return;
+        const th = event.target.closest<HTMLElement>("th[data-sort]");
+        if (th === null || !isSortKey(th.dataset.sort)) return;
+
+        const key = th.dataset.sort;
+        if (key === sortKey) {
+            sortDir = sortDir === "desc" ? "asc" : "desc";
+        } else {
+            sortKey = key;
+            sortDir =
+                key === "name" || key === "internalMedianKm" ? "asc" : "desc";
+        }
+        renderTable();
+    });
+
+    countriesTableBody.addEventListener("click", (event) => {
+        if (!(event.target instanceof Element)) return;
+        const row = event.target.closest<HTMLTableRowElement>("tr[data-country]");
+        if (row?.dataset.country) {
+            selectCountry(row.dataset.country);
+        }
+    });
+
+    const handleConfusionClick = (event: MouseEvent) => {
+        if (!(event.target instanceof Element)) return;
+        const li = event.target.closest<HTMLLIElement>("li[data-country]");
+        if (li?.dataset.country) {
+            selectCountry(li.dataset.country);
+        }
+    };
+    inspFalseNegatives.addEventListener("click", handleConfusionClick);
+    inspFalsePositives.addEventListener("click", handleConfusionClick);
+</script>
