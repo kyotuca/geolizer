@@ -17,6 +17,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.13",
     "chart.js": "^4.6.2",
+    "leaflet": "^2.0.0-beta.6",
     "nanostores": "^1.5.5",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"
