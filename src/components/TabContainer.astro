@@ -2,6 +2,7 @@
 import CountriesTab from "./tabs/CountriesTab.astro";
 import DistributionTab from "./tabs/DistributionTab.astro";
 import HabitsTab from "./tabs/HabitsTab.astro";
+import MapTab from "./tabs/MapTab.astro";
 ---
 
 <nav
@@ -62,7 +63,7 @@ import HabitsTab from "./tabs/HabitsTab.astro";
     data-visible="false"
     class="data-[visible=false]:hidden mt-4"
 >
-    quux
+    <MapTab />
 </section>
 
 <script>
