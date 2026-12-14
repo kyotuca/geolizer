@@ -7,7 +7,7 @@ layout: ../layouts/MarkdownLayout.astro
 No, this is a personal, independent project without any affiliation with GeoGuessr AB
 
 ## Is my data safe?
-The geoguessr data is processed only on your browser, none of your game data reaches my server, and I do not use nor retain any personal information collected from the website.
+Your GeoGuessr data is processed only inside your browser — none of your game data ever reaches the server, and the site uses no tracking cookies or analytics. See the [Privacy Policy](/privacy) for technical details on hosting and third-party map tiles.
 
 ## Is it useful?
 I like to have a data-first approach for things, but if you are not sure, you can start by using the demo button.
