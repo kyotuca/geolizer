@@ -34,7 +34,7 @@ GeoLizer is hosted on infrastructure provided by **OVHcloud** (OVH SAS, European
 
 ## 4. Cookies, Fonts & Browser Local Storage
 
-- **No cookies or trackers**: GeoLizer does **not** use analytics, advertising, profiling, or tracking cookies.
+- **Cookies**: GeoLizer itself does **not** use analytics, advertising, profiling, or tracking cookies. GeoLizer only uses strictly necessary technical cookies to distinguish human from bots.
 - **Self-hosted fonts**: All web fonts are bundled and served directly from this domain; no requests are made to external font CDNs (such as Google Fonts).
 - **Local Storage (optional)**: If you manually enter and apply a personal CARTO API key in the **Map** tab, it is saved in your browser's `localStorage` under the key `geolizer_carto_key` solely so you do not need to re-enter it on future visits. It is never sent to GeoLizer's server. Storing this preference happens only at your explicit request (exempt from consent banners under Art. 5(3) of Directive 2002/58/EC). You can delete it at any time by applying an empty key in the Map tab or clearing your browser's site data.
 
