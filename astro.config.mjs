@@ -28,4 +28,5 @@ export default defineConfig({
       weights: ["400 700"],
     },
   ],
+  site: "https://geolizer.kyotuca.it"
 });
