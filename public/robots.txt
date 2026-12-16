@@ -1,0 +1,20 @@
+# Motori di ricerca essenziali (Google + Bing/DuckDuckGo)
+User-agent: Googlebot
+User-agent: Googlebot-Image
+User-agent: Bingbot
+User-agent: DuckDuckBot
+Allow: /
+
+# Anteprime social (Open Graph) quando condividi il link su Discord, Reddit, X o WhatsApp
+# Se non ti servono le card di anteprima, puoi rimuovere questo blocco
+User-agent: Discordbot
+User-agent: redditbot
+User-agent: Twitterbot
+User-agent: facebookexternalhit
+Allow: /
+
+# Blocca tutti gli altri crawler (inclusi bot AI e scraper generici)
+User-agent: *
+Disallow: /
+
+Sitemap: https://geolizer.kyotuca.eu/sitemap-index.xml
